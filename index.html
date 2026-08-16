@@ -1,519 +1,865 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth bg-[#0f172a]">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AstraSplit - Premium Trip Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Web Hub - Ultimate Dashboard</title>
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        brand: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #EFF6FF 0%, #EEF2FF 50%, #F8FAFC 100%);
-            -webkit-font-smoothing: antialiased;
-            color: #1e293b;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        h1, h2, h3, .font-poppins {
-            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
         }
         
-        /* Ambient Glow Backgrounds - Adjusted for Light Theme */
-        .ambient-orb-1 {
-            position: fixed; top: -10%; left: -10%; width: 300px; height: 300px;
-            background: #2563EB; /* Primary Blue */
-            border-radius: 50%; filter: blur(120px);
-            opacity: 0.15; z-index: -1; animation: pulseOrb 8s infinite alternate;
-        }
-        .ambient-orb-2 {
-            position: fixed; bottom: -10%; right: -10%; width: 300px; height: 300px;
-            background: #4F46E5; /* Soft Indigo */
-            border-radius: 50%; filter: blur(120px);
-            opacity: 0.15; z-index: -1; animation: pulseOrb 10s infinite alternate-reverse;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-        @keyframes pulseOrb {
-            0% { transform: scale(1) translate(0, 0); }
-            100% { transform: scale(1.2) translate(20px, 20px); }
-        }
-        
-        /* Clean Glass Panel */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 32px 0 rgba(37, 99, 235, 0.05); /* Soft Blue Shadow */
-        }
-
-        .expense-card-enter {
-            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-15px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* Light Mode Scrollbar */
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-
-        /* Premium Toast */
-        #toast {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100%);
-            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
-            border: 1px solid #16A34A; color: #16A34A; /* Success Green */
-            padding: 12px 24px; border-radius: 50px; font-weight: 500; font-size: 14px;
-            box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.15);
-            opacity: 0; visibility: hidden;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 100; display: flex; align-items: center; gap: 8px;
-        }
-
-        #toast.show {
-            transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible;
-        }
-
-        /* Input Focus Glows - Light Mode */
-        .input-focus-ring { transition: all 0.3s ease; }
-        .input-focus-ring:focus-within {
-            border-color: #2563EB;
-            box-shadow: 0 0 15px rgba(37, 99, 235, 0.1);
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
         
-        /* Dropdown styling for light mode */
-        select option { background-color: #ffffff; color: #1e293b; }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            background: rgba(51, 65, 85, 0.8);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
 
-        /* Custom text gradient */
-        .text-gradient {
-            background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
-            -webkit-background-clip: text; 
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .fade-enter {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sidebar-sticky {
+            position: sticky;
+            top: 24px;
+            height: calc(100vh - 48px);
         }
     </style>
 </head>
-<body class="min-h-screen pb-24 flex flex-col items-center p-4">
+<body class="antialiased overflow-hidden">
 
-    <div class="ambient-orb-1"></div>
-    <div class="ambient-orb-2"></div>
-
-    <header class="w-full max-w-md py-6 text-center z-10 relative">
-        <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#2563EB]/10 border border-[#2563EB]/20 text-[#2563EB] font-semibold tracking-widest text-xs mb-3">
-            ASTRASPLIT PRO
-        </div>
-        <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Trip <span class="text-gradient">Manager</span></h1>
-    </header>
-
-    <main class="w-full max-w-md space-y-6 z-10 relative">
+    <div class="flex h-screen w-full relative">
         
-        <section class="glass-panel rounded-3xl p-6">
-            <h2 class="text-[14px] font-semibold text-slate-600 mb-4 uppercase tracking-widest flex items-center justify-between w-full">
-                <div class="flex items-center gap-2">
-                    New Expense
-                </div>
-                <button type="button" onclick="openCalc()" class="flex items-center gap-1.5 bg-[#4F46E5]/10 hover:bg-[#4F46E5]/20 border border-[#4F46E5]/20 text-[#4F46E5] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shadow-sm active:scale-95">
-                    Calc
-                </button>
-            </h2>
-            <form id="add-form" class="space-y-4">
-                <div class="bg-white/50 border border-slate-200 rounded-2xl flex items-center px-3 input-focus-ring">
-                    <input type="text" id="desc" required placeholder="What was it? (e.g. Snacks)" class="w-full bg-transparent py-3.5 px-3 text-sm outline-none text-slate-800 placeholder-slate-400">
-                </div>
-                
-                <div class="flex gap-3">
-                    <div class="bg-white/50 border border-slate-200 rounded-2xl flex items-center px-3 input-focus-ring w-1/2">
-                        <span class="text-lg font-bold text-[#2563EB]">₹</span>
-                        <input type="number" id="amt" required min="1" placeholder="Amount" class="w-full bg-transparent py-3.5 px-2 text-sm outline-none text-slate-800 placeholder-slate-400">
-                    </div>
-                    
-                    <div class="bg-white/50 border border-slate-200 rounded-2xl flex items-center px-2 input-focus-ring w-1/2">
-                        <select id="payer" class="w-full bg-transparent py-3.5 px-2 text-sm outline-none text-slate-700 font-medium cursor-pointer">
-                            <option value="Omm">Omm</option>
-                            <option value="Satyapragnya">Satya</option>
-                            <option value="Biswaranjan">Biswa</option>
-                            <option value="Neeraj">Neeraj</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <button type="submit" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-4 rounded-2xl transition-all shadow-[0_4px_15px_rgba(37,99,235,0.25)] hover:shadow-[0_6px_20px_rgba(37,99,235,0.3)] active:scale-[0.98] tracking-wide mt-2">
-                    Add to Bill
-                </button>
-            </form>
-        </section>
-
-        <section class="glass-panel rounded-3xl p-6 border-t border-slate-200 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#2563EB] to-transparent opacity-20"></div>
-            
-            <div class="flex justify-between items-end mb-5">
-                <h2 class="text-[14px] font-semibold text-slate-600 uppercase tracking-widest flex items-center gap-2">
-                    Settlements
-                </h2>
-                <div class="text-right">
-                    <p class="text-[10px] text-slate-500 font-medium uppercase tracking-wider mb-0.5">Total Spent</p>
-                    <p class="text-2xl font-bold text-[#2563EB]" id="ui-total">₹0</p>
-                </div>
-            </div>
-
-            <!-- Settlement List -->
-            <div id="ui-settlements" class="bg-slate-100/50 rounded-2xl p-4 border border-slate-200 space-y-3 mb-6">
-                <p class="text-center text-sm text-slate-400 py-3 font-light">Awaiting first transaction...</p>
-            </div>
-            
-            <!-- Expense History -->
-            <div>
-                <h3 class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                    <span class="w-full h-px bg-slate-200"></span>
-                    History
-                    <span class="w-full h-px bg-slate-200"></span>
-                </h3>
-                <div id="ui-history" class="space-y-2 max-h-40 overflow-y-auto pr-2">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div id="calc-modal" class="fixed inset-0 bg-[#F8FAFC]/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
-        <div class="glass-panel p-5 rounded-3xl w-full max-w-[320px] transform scale-95 transition-transform duration-300 border border-slate-200 shadow-xl" id="calc-container">
-            <div class="flex justify-between items-center mb-5">
-                <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2">Calculator</h3>
-                <button type="button" onclick="closeCalc()" class="text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
-            </div>
-            
-            <!-- Calc Screen -->
-            <div class="bg-white border border-slate-200 p-4 rounded-2xl mb-5 text-right text-3xl font-medium text-[#2563EB] break-all overflow-hidden shadow-inner flex items-center justify-end min-h-[75px] tracking-wider" id="calc-screen">0</div>
-            
-            <!-- Calc Keys -->
-            <div class="grid grid-cols-4 gap-3 mb-5">
-                <button type="button" class="bg-[#DC2626]/10 border border-[#DC2626]/20 text-[#DC2626] font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-lg hover:bg-[#DC2626]/20" onclick="calcAction('C')">C</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-600 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-lg hover:bg-slate-50" onclick="calcAction('del')">⌫</button>
-                <button type="button" class="bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-2xl leading-none hover:bg-[#4F46E5]/20" onclick="calcAction('÷')">÷</button>
-                <button type="button" class="bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-2xl leading-none hover:bg-[#4F46E5]/20" onclick="calcAction('×')">×</button>
-                
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('7')">7</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('8')">8</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('9')">9</button>
-                <button type="button" class="bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-2xl leading-none hover:bg-[#4F46E5]/20" onclick="calcAction('-')">-</button>
-                
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('4')">4</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('5')">5</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('6')">6</button>
-                <button type="button" class="bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-2xl leading-none hover:bg-[#4F46E5]/20" onclick="calcAction('+')">+</button>
-                
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('1')">1</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('2')">2</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('3')">3</button>
-                <button type="button" class="bg-[#2563EB] text-white font-medium p-3 rounded-2xl shadow-[0_4px_10px_rgba(37,99,235,0.3)] active:scale-95 transition-all text-2xl row-span-2 hover:bg-[#1D4ED8]" onclick="calcAction('=')">=</button>
-                
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl col-span-2 hover:bg-slate-50" onclick="calcAction('0')">0</button>
-                <button type="button" class="bg-white border border-slate-200 text-slate-700 font-medium p-3 rounded-2xl shadow-sm active:scale-95 transition-all text-xl hover:bg-slate-50" onclick="calcAction('.')">.</button>
-            </div>
-            
-            <button type="button" onclick="useCalcValue()" class="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold py-3.5 rounded-2xl transition-all shadow-[0_4px_15px_rgba(22,163,74,0.25)] active:scale-[0.98] flex justify-center items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Use in Bill
+        <!-- Mobile Header -->
+        <div class="md:hidden absolute top-0 left-0 w-full z-40 glass-panel border-b border-white/10 px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
+                <i class="fa-solid fa-cube mr-2 text-blue-500"></i>Web Hub
+            </h1>
+            <button id="mobileMenuBtn" class="text-slate-300 hover:text-white p-2 rounded-lg bg-white/5 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="w-64 flex-shrink-0 border-r border-white/5 bg-dark-900/95 flex flex-col hidden md:flex transition-transform duration-300 absolute md:relative z-50 h-full">
+            
+            <div class="p-6 border-b border-white/5 hidden md:block">
+                <h1 class="text-2xl font-bold flex items-center gap-3 bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-purple-500">
+                    <i class="fa-solid fa-layer-group text-brand-500 text-xl"></i>
+                    Web Hub
+                </h1>
+                <p class="text-xs text-slate-500 mt-1">Your Personal Dashboard</p>
+            </div>
+            
+            <div class="md:hidden flex justify-end p-4 border-b border-white/5">
+                <button id="closeMobileBtn" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+
+            <div class="p-4">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-search text-slate-500 group-focus-within:text-brand-500 transition-colors"></i>
+                    </div>
+                    <input type="text" id="searchInput" class="block w-full pl-10 pr-10 py-2.5 bg-dark-800 border border-white/10 rounded-xl text-sm placeholder-slate-500 text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all" placeholder="Search websites...">
+                    <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-red-400">
+                        <i class="fa-solid fa-times-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 space-y-1" id="categoryNav">
+                <!-- Categories injected here by JS -->
+            </div>
+
+            <div class="p-4 border-t border-white/5">
+                <button onclick="toggleModal('safetyModal')" class="w-full flex items-center justify-center gap-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 py-2.5 rounded-xl transition-all text-sm font-semibold group">
+                    <i class="fa-solid fa-shield-halved group-hover:scale-110 transition-transform"></i>
+                    Safety Guide
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 h-full overflow-y-auto scroll-smooth pt-16 md:pt-0" id="mainScrollArea">
+            
+            <div class="p-6 md:p-8 lg:p-10 max-w-7xl mx-auto w-full">
+                <div class="glass-panel rounded-2xl p-6 md:p-8 mb-8 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="relative z-10 text-center md:text-left">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Welcome Back! <span class="wave">👋</span></h2>
+                        <p class="text-slate-400 max-w-xl">All your essential tools, entertainment, and resources organized in one secure place. Fast, clean, and distraction-free.</p>
+                    </div>
+                    
+                    <div class="relative z-10 flex gap-4">
+                         <div class="text-center px-4 py-2 glass-panel rounded-xl">
+                             <div class="text-2xl font-bold text-brand-400" id="totalSitesCount">0</div>
+                             <div class="text-xs text-slate-500 uppercase tracking-wider">Websites</div>
+                         </div>
+                    </div>
+                </div>
+
+                <div id="noResults" class="hidden flex flex-col items-center justify-center py-20 text-center fade-enter">
+                    <div class="w-20 h-20 bg-dark-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-ghost text-4xl text-slate-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-300">No websites found</h3>
+                    <p class="text-slate-500 mt-2">Try searching for something else like "YouTube" or "Social".</p>
+                    <button onclick="clearSearch()" class="mt-4 px-6 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg transition-colors">Clear Search</button>
+                </div>
+
+                <div id="dashboardContainer" class="space-y-12 pb-20">
+                    <!-- Sections injected here by JS -->
+                </div>
+            </div>
+        </main>
     </div>
 
-    <div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-[#F8FAFC] via-[#F8FAFC] to-transparent pb-6 flex justify-center z-40">
-        <button onclick="shareToGroup()" class="w-full max-w-md bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold py-4 px-4 rounded-2xl shadow-[0_6px_20px_rgba(22,163,74,0.25)] transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-[15px]">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            Send Bill via WhatsApp
-        </button>
-    </div>
-
-    <!-- Custom Toast -->
-    <div id="toast">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span id="toast-msg">Success!</span>
+    <!-- Safety Warning Modal -->
+    <div id="safetyModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-dark-800 border-b border-slate-700 p-4 flex justify-between items-center z-10">
+                <h2 class="text-xl font-bold text-red-500 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Security & Scam Guide
+                </h2>
+                <button onclick="toggleModal('safetyModal')" class="text-slate-400 hover:text-white bg-dark-700 hover:bg-dark-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-6 text-slate-300">
+                <div class="bg-red-500/10 border-l-4 border-red-500 p-4 rounded-r-lg">
+                    <p class="font-semibold text-white">Important Warning for Movie Sites:</p>
+                    <p class="text-sm mt-1">Free movie websites are often illegal and filled with deceptive advertisements. Please read these instructions carefully before using them.</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">1. How to avoid Fake Download Buttons</h3>
+                    <p class="text-sm leading-relaxed">
+                        When you visit movie websites, you will see many big, green or flashy "Download Now" or "Play" buttons. <strong>90% of these are fake ads.</strong>
+                        <br><br>
+                        <strong>Rule:</strong> Never click on the biggest, flashiest buttons. The real download link is usually small text hidden further down the page. If a new tab opens randomly when you click anywhere, close it immediately.
+                    </p>
+                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">2. The "Update Your Device" Scam</h3>
+                    <p class="text-sm leading-relaxed">
+                        If a website suddenly shows a red screen saying <em>"Your phone/PC has a virus!"</em> or <em>"Your Flash Player is out of date"</em> — <strong>THIS IS A SCAM.</strong>
+                        <br><br>
+                        <strong>Action:</strong> Your device is fine. Do not download the "Antivirus" or "Update" they offer. It is a virus. Just close the tab.
+                    </p>
+                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">3. Never Share Personal Info</h3>
+                    <p class="text-sm leading-relaxed">
+                        No free movie site requires your Bank Details, Credit Card, or OTP (One Time Password).
+                        If a site asks you to "Register with credit card to verify your age", leave the site immediately. It is trying to steal your money.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-slate-700 flex justify-end bg-dark-900/50 rounded-b-2xl">
+                <button onclick="toggleModal('safetyModal')" class="px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors font-medium">I Understand, Close</button>
+            </div>
+        </div>
     </div>
 
     <script>
-        const friends = ["Omm", "Satyapragnya", "Biswaranjan", "Neeraj"];
-        const fullNames = { 
-            "Omm": "Omm Sairam Mahanta", 
-            "Satyapragnya": "Satyapragnya Samal", 
-            "Biswaranjan": "Biswaranjan Sahoo", 
-            "Neeraj": "Neeraj Behera" 
-        };
-        let expenses = [];
+        const websiteData = [
+            {
+                id: "social",
+                category: "Social & Chat",
+                icon: "fa-users",
+                color: "text-blue-400",
+                links: [
+                    { name: "Facebook", url: "https://www.facebook.com", icon: "fa-brands fa-facebook", color: "text-blue-600", desc: "Connect with friends" },
+                    { name: "Instagram", url: "https://www.instagram.com", icon: "fa-brands fa-instagram", color: "text-pink-500", desc: "Photo sharing" },
+                    { name: "X (Twitter)", url: "https://x.com", icon: "fa-brands fa-x-twitter", color: "text-slate-200", desc: "Real-time posts" },
+                    { name: "LinkedIn", url: "https://www.linkedin.com", icon: "fa-brands fa-linkedin", color: "text-blue-500", desc: "Professional network" },
+                    { name: "WhatsApp Web", url: "https://web.whatsapp.com", icon: "fa-brands fa-whatsapp", color: "text-green-500", desc: "Browser messaging" }
+                ]
+            },
+            {
+                id: "work",
+                category: "Work & Tools",
+                icon: "fa-briefcase",
+                color: "text-purple-400",
+                links: [
+                    { name: "Gmail", url: "https://mail.google.com", icon: "fa-solid fa-envelope", color: "text-red-500", desc: "Email service" },
+                    { name: "Google Drive", url: "https://drive.google.com", icon: "fa-brands fa-google-drive", color: "text-yellow-500", desc: "Cloud storage" },
+                    { name: "ChatGPT", url: "https://chatgpt.com", icon: "fa-solid fa-robot", color: "text-teal-400", desc: "AI Assistant" },
+                    { name: "GitHub", url: "https://github.com", icon: "fa-brands fa-github", color: "text-white", desc: "Code hosting" },
+                    { name: "Canva", url: "https://www.canva.com", icon: "fa-solid fa-pen-nib", color: "text-cyan-400", desc: "Graphic design" }
+                ]
+            },
+            {
+                id: "free-entertainment",
+                category: "Free Entertainment",
+                icon: "fa-gift",
+                color: "text-green-400",
+                links: [
+                    { name: "JioCinema", url: "https://www.jiocinema.com", icon: "fa-solid fa-video", color: "text-pink-500", desc: "Free sports & shows" },
+                    { name: "Poki Games", url: "https://poki.com", icon: "fa-solid fa-gamepad", color: "text-blue-400", desc: "Free online games" },
+                    { name: "Tubi", url: "https://tubitv.com", icon: "fa-solid fa-tv", color: "text-yellow-400", desc: "Free movies & TV" },
+                    { name: "Pluto TV", url: "https://pluto.tv", icon: "fa-solid fa-satellite-dish", color: "text-white", desc: "Free live TV" },
+                    { name: "FilmRise", url: "https://filmrise.com", icon: "fa-solid fa-film", color: "text-blue-400", desc: "Free movies & TV" },
+                    { name: "DistroTV", url: "https://www.distro.tv", icon: "fa-solid fa-broadcast-tower", color: "text-green-400", desc: "Free live TV" },
+                    { name: "Filmzie", url: "https://filmzie.com", icon: "fa-solid fa-clapperboard", color: "text-purple-400", desc: "Independent movies" },
+                    { name: "Dust", url: "https://watchdust.com", icon: "fa-solid fa-rocket", color: "text-orange-400", desc: "Sci-fi & fantasy films" }
+                ]
+            },
+            {
+                id: "asian-anime",
+                category: "Anime & Asian Drama",
+                icon: "fa-dragon",
+                color: "text-red-400",
+                links: [
+                    { name: "RetroCrush", url: "https://www.retrocrush.tv", icon: "fa-solid fa-user-ninja", color: "text-red-500", desc: "Classic anime" },
+                    { name: "AsianCrush", url: "https://www.asiancrush.com", icon: "fa-solid fa-film", color: "text-pink-500", desc: "Asian movies & dramas" },
+                    { name: "Midnight Pulp", url: "https://www.midnightpulp.com", icon: "fa-solid fa-skull", color: "text-purple-500", desc: "Cult & Asian content" },
+                    { name: "GagaOOLala", url: "https://www.gagaoolala.com", icon: "fa-solid fa-rainbow", color: "text-pink-400", desc: "Asian movies & series" },
+                    { name: "Rakuten Viki", url: "https://www.viki.com", icon: "fa-solid fa-play-circle", color: "text-blue-400", desc: "Asian dramas" },
+                    { name: "Viddsee", url: "https://www.viddsee.com", icon: "fa-solid fa-video", color: "text-yellow-400", desc: "Asian short films" }
+                ]
+            },
+            {
+                id: "comics-novels",
+                category: "Comics, Manga & Novels",
+                icon: "fa-book-open",
+                color: "text-purple-400",
+                links: [
+                    { name: "ToonGod", url: "https://toongod.org", icon: "fa-solid fa-masks-theater", color: "text-purple-500", desc: "Manga & Manhwa Reader" },
+                    { name: "MANGA Plus", url: "https://mangaplus.shueisha.co.jp", icon: "fa-solid fa-book", color: "text-red-500", desc: "Official manga" },
+                    { name: "Comikey", url: "https://comikey.com", icon: "fa-solid fa-key", color: "text-blue-500", desc: "Official manga" },
+                    { name: "INKR Comics", url: "https://inkr.com", icon: "fa-solid fa-pen-nib", color: "text-purple-400", desc: "Digital comics" },
+                    { name: "GlobalComix", url: "https://globalcomix.com", icon: "fa-solid fa-globe", color: "text-green-500", desc: "Digital comics" },
+                    { name: "Tapas", url: "https://tapas.io", icon: "fa-solid fa-mobile-screen", color: "text-yellow-500", desc: "Webcomics & novels" },
+                    { name: "Lezhin", url: "https://www.lezhinus.com", icon: "fa-solid fa-book-open", color: "text-red-600", desc: "Digital comics" },
+                    { name: "CONtv", url: "https://www.contv.com", icon: "fa-solid fa-mask", color: "text-gray-400", desc: "Comics & cult" },
+                    { name: "Royal Road", url: "https://www.royalroad.com", icon: "fa-solid fa-chess-rook", color: "text-yellow-600", desc: "Web novels" },
+                    { name: "Scribble Hub", url: "https://www.scribblehub.com", icon: "fa-solid fa-pen-fancy", color: "text-pink-400", desc: "Web novels" }
+                ]
+            },
+            {
+                id: "databases",
+                category: "Databases & Tracking",
+                icon: "fa-database",
+                color: "text-blue-400",
+                links: [
+                    { name: "Anime-Planet", url: "https://www.anime-planet.com", icon: "fa-solid fa-planet-moon", color: "text-blue-300", desc: "Database & streaming" },
+                    { name: "AniList", url: "https://anilist.co", icon: "fa-solid fa-list", color: "text-blue-400", desc: "Anime & manga database" },
+                    { name: "Kitsu", url: "https://kitsu.io", icon: "fa-solid fa-fox", color: "text-orange-500", desc: "Anime tracking" },
+                    { name: "AniDB", url: "https://anidb.net", icon: "fa-solid fa-database", color: "text-gray-400", desc: "Anime database" },
+                    { name: "MangaUpdates", url: "https://www.mangaupdates.com", icon: "fa-solid fa-arrows-rotate", color: "text-green-400", desc: "Manga database" },
+                    { name: "NovelUpdates", url: "https://www.novelupdates.com", icon: "fa-solid fa-book-journal-whills", color: "text-blue-500", desc: "Web novel database" }
+                ]
+            },
+            {
+                id: "books-audio",
+                category: "E-Books & Audiobooks",
+                icon: "fa-headphones",
+                color: "text-green-400",
+                links: [
+                    { name: "Project Gutenberg", url: "https://www.gutenberg.org", icon: "fa-solid fa-book-open-reader", color: "text-green-600", desc: "Free ebooks" },
+                    { name: "Standard Ebooks", url: "https://standardebooks.org", icon: "fa-solid fa-book", color: "text-blue-300", desc: "Public-domain ebooks" },
+                    { name: "ManyBooks", url: "https://manybooks.net", icon: "fa-solid fa-book-open", color: "text-yellow-500", desc: "Free ebooks" },
+                    { name: "Feedbooks", url: "https://www.feedbooks.com", icon: "fa-solid fa-rss", color: "text-orange-500", desc: "Classic ebooks" },
+                    { name: "LibriVox", url: "https://librivox.org", icon: "fa-solid fa-headphones", color: "text-green-500", desc: "Free audiobooks" },
+                    { name: "Loyal Books", url: "https://www.loyalbooks.com", icon: "fa-solid fa-ear-listen", color: "text-red-400", desc: "Public-domain audiobooks" },
+                    { name: "Open Library", url: "https://openlibrary.org", icon: "fa-solid fa-building-columns", color: "text-blue-500", desc: "Digital books" },
+                    { name: "Wikisource", url: "https://wikisource.org", icon: "fa-brands fa-wikipedia-w", color: "text-gray-300", desc: "Free texts" },
+                    { name: "HathiTrust", url: "https://www.hathitrust.org", icon: "fa-solid fa-book-bookmark", color: "text-orange-600", desc: "Digital books" },
+                    { name: "Europeana", url: "https://www.europeana.eu", icon: "fa-solid fa-landmark", color: "text-blue-600", desc: "Cultural collections" }
+                ]
+            },
+            {
+                id: "education",
+                category: "Education & Courses",
+                icon: "fa-graduation-cap",
+                color: "text-yellow-400",
+                links: [
+                    { name: "NPTEL", url: "https://nptel.ac.in", icon: "fa-solid fa-graduation-cap", color: "text-blue-400", desc: "Indian online courses" },
+                    { name: "SWAYAM", url: "https://swayam.gov.in", icon: "fa-solid fa-chalkboard-user", color: "text-orange-500", desc: "Indian online courses" },
+                    { name: "e-PG Pathshala", url: "https://epgp.inflibnet.ac.in", icon: "fa-solid fa-school", color: "text-green-600", desc: "Higher-education resources" },
+                    { name: "Virtual Labs", url: "https://www.vlab.co.in", icon: "fa-solid fa-flask", color: "text-purple-400", desc: "Online experiments" },
+                    { name: "PhET", url: "https://phet.colorado.edu", icon: "fa-solid fa-atom", color: "text-blue-500", desc: "Science simulations" },
+                    { name: "CK-12", url: "https://www.ck12.org", icon: "fa-solid fa-book-open", color: "text-green-500", desc: "Free textbooks" },
+                    { name: "LibreTexts", url: "https://libretexts.org", icon: "fa-solid fa-book-journal-whills", color: "text-blue-400", desc: "Open textbooks" },
+                    { name: "MERLOT", url: "https://www.merlot.org", icon: "fa-solid fa-wine-glass", color: "text-red-500", desc: "Educational resources" },
+                    { name: "OER Commons", url: "https://www.oercommons.org", icon: "fa-solid fa-globe", color: "text-green-400", desc: "Open resources" },
+                    { name: "Saylor Academy", url: "https://www.saylor.org", icon: "fa-solid fa-certificate", color: "text-yellow-500", desc: "Free courses" },
+                    { name: "OpenLearn", url: "https://www.open.edu/openlearn/", icon: "fa-solid fa-laptop-file", color: "text-blue-600", desc: "Free courses" },
+                    { name: "Open Yale Courses", url: "https://oyc.yale.edu", icon: "fa-solid fa-university", color: "text-blue-800", desc: "University lectures" },
+                    { name: "Class Central", url: "https://www.classcentral.com", icon: "fa-solid fa-magnifying-glass-chart", color: "text-blue-500", desc: "Course discovery" }
+                ]
+            },
+            {
+                id: "coding",
+                category: "Coding & Development",
+                icon: "fa-code",
+                color: "text-cyan-400",
+                links: [
+                    { name: "Exercism", url: "https://exercism.org", icon: "fa-solid fa-code", color: "text-purple-500", desc: "Coding practice" },
+                    { name: "Codewars", url: "https://www.codewars.com", icon: "fa-solid fa-code-compare", color: "text-red-500", desc: "Coding challenges" },
+                    { name: "CodingBat", url: "https://codingbat.com", icon: "fa-solid fa-code", color: "text-gray-400", desc: "Programming exercises" },
+                    { name: "Project Euler", url: "https://projecteuler.net", icon: "fa-solid fa-calculator", color: "text-orange-500", desc: "Math programming" },
+                    { name: "Rosetta Code", url: "https://rosettacode.org", icon: "fa-solid fa-language", color: "text-blue-400", desc: "Programming examples" },
+                    { name: "Replit", url: "https://replit.com", icon: "fa-solid fa-terminal", color: "text-gray-300", desc: "Online coding" },
+                    { name: "CodePen", url: "https://codepen.io", icon: "fa-brands fa-codepen", color: "text-white", desc: "Web development" },
+                    { name: "JSFiddle", url: "https://jsfiddle.net", icon: "fa-brands fa-js", color: "text-blue-400", desc: "Web coding" },
+                    { name: "Glitch", url: "https://glitch.com", icon: "fa-solid fa-fish", color: "text-blue-300", desc: "Web development" },
+                    { name: "StackBlitz", url: "https://stackblitz.com", icon: "fa-solid fa-bolt", color: "text-yellow-400", desc: "Online development" }
+                ]
+            },
+            {
+                id: "data-ai",
+                category: "Data Science & AI",
+                icon: "fa-robot",
+                color: "text-pink-400",
+                links: [
+                    { name: "Observable", url: "https://observablehq.com", icon: "fa-solid fa-chart-line", color: "text-purple-400", desc: "Data notebooks" },
+                    { name: "Kaggle", url: "https://www.kaggle.com", icon: "fa-brands fa-kaggle", color: "text-blue-400", desc: "Data science" },
+                    { name: "Hugging Face", url: "https://huggingface.co", icon: "fa-solid fa-face-smile", color: "text-yellow-500", desc: "AI models & datasets" },
+                    { name: "Papers With Code", url: "https://paperswithcode.com", icon: "fa-solid fa-file-code", color: "text-blue-300", desc: "ML research & code" }
+                ]
+            },
+            {
+                id: "shopping",
+                category: "Shopping & Utility",
+                icon: "fa-cart-shopping",
+                color: "text-orange-400",
+                links: [
+                    { name: "Amazon IN", url: "https://www.amazon.in", icon: "fa-brands fa-amazon", color: "text-orange-500", desc: "Online store" },
+                    { name: "Flipkart", url: "https://www.flipkart.com", icon: "fa-solid fa-bag-shopping", color: "text-yellow-400", desc: "E-commerce" },
+                    { name: "Myntra", url: "https://www.myntra.com", icon: "fa-solid fa-tshirt", color: "text-pink-500", desc: "Fashion store" },
+                    { name: "Google Maps", url: "https://maps.google.com", icon: "fa-solid fa-map-location-dot", color: "text-green-500", desc: "Navigation" }
+                ]
+            },
+            {
+                id: "movies",
+                category: "Movies (Use Caution)",
+                icon: "fa-film",
+                color: "text-yellow-500",
+                // Yahan par humne notice/instruction add kiya hai
+                notice: "⚠️ <b>Dhyan Dein:</b> Yeh websites pirated/unofficial content host karti hain. Nakli 'Play' ya 'Download' buttons aur Pop-up ads se bachein. Safe browsing ke liye hamesha Ad-Blocker (jaise uBlock Origin) ka istemal karein.",
+                links: [
+                   { name: "Filmyfly", url: "https://search.brave.com/search?q=filmyfly", icon: "fa-solid fa-clapperboard", color: "text-emerald-400", desc: "Movie downloads" },
+                    { name: "Moviesmod", url: "https://search.brave.com/search?q=Moviesmod", icon: "fa-solid fa-clapperboard", color: "text-indigo-400", desc: "Hollywood/Bollywood" },
+                    { name: "Bollyflix", url: "https://search.brave.com/search?q=Bollyflix", icon: "fa-solid fa-clapperboard", color: "text-rose-500", desc: "Hindi Content" },
+                    { name: "431", url: "https://search.brave.com/search?q=431", icon: "fa-solid fa-clapperboard", color: "text-yellow-400", desc: "Movies site" },
+                    { name: "HdHub4u", url: "https://search.brave.com/search?q=HdHub4u", icon: "fa-solid fa-clapperboard", color: "text-blue-400", desc: "Web series" },
+                    { name: "Olamovies", url: "https://search.brave.com/search?q=Olamovies", icon: "fa-solid fa-clapperboard", color: "text-green-500", desc: "Latest shows" },
+                    { name: "UHDMovies", url: "https://search.brave.com/search?q=UHDMovies", icon: "fa-solid fa-clapperboard", color: "text-cyan-400", desc: "High quality movies" },
+                    { name: "VegaMovies", url: "https://search.brave.com/search?q=VegaMovies", icon: "fa-solid fa-clapperboard", color: "text-pink-500", desc: "Entertainment updates" },
+                    { name: "Movies4u", url: "https://search.brave.com/search?q=Movies4u", icon: "fa-solid fa-clapperboard", color: "text-orange-400", desc: "Movie collection" },
+                    { name: "MovieVerse", url: "https://search.brave.com/search?q=MovieVerse", icon: "fa-solid fa-clapperboard", color: "text-purple-400", desc: "Movie database" },
+                    { name: "Bolly4u", url: "https://search.brave.com/search?q=Bolly4u", icon: "fa-solid fa-clapperboard", color: "text-red-400", desc: "Bollywood specific" },
+                    { name: "Filmywap", url: "https://search.brave.com/search?q=Filmywap", icon: "fa-solid fa-clapperboard", color: "text-rose-400", desc: "Punjabi & Bollywood" }
+                ]
+            },
+            {
+                id: "movie-archive",
+                category: "Extended Movie Sites",
+                icon: "fa-video",
+                color: "text-rose-500",
+                notice: "🛡️ <b>Security Alert:</b> Yeh unofficial streaming sites hain. Inke domains (links) ban hone ki wajah se badalte rehte hain. Agar koi site aapse bank details mange ya 'Virus Detected' ka nakli pop-up dikhaye, toh use turant close kar dein.",
+                links: [
+                    { name: "Cineby", url: "https://search.brave.com/search?q=Cineby", icon: "fa-solid fa-play", color: "text-blue-400", desc: "Streaming site" },
+                    { name: "Cineplay", url: "https://search.brave.com/search?q=Cineplay", icon: "fa-solid fa-play", color: "text-purple-400", desc: "Streaming site" },
+                    { name: "Fmovies+", url: "https://search.brave.com/search?q=Fmovies+", icon: "fa-solid fa-play", color: "text-green-400", desc: "Streaming site" },
+                    { name: "P-Stream Forks", url: "https://search.brave.com/search?q=P-Stream Forks", icon: "fa-solid fa-play", color: "text-red-400", desc: "Streaming site" },
+                    { name: "Cinejoy", url: "https://search.brave.com/search?q=Cinejoy", icon: "fa-solid fa-play", color: "text-yellow-400", desc: "Streaming site" },
+                    { name: "Popcorn Movies", url: "https://search.brave.com/search?q=Popcorn Movies", icon: "fa-solid fa-play", color: "text-pink-400", desc: "Streaming site" },
+                    { name: "BingeBox", url: "https://search.brave.com/search?q=BingeBox", icon: "fa-solid fa-play", color: "text-cyan-400", desc: "Streaming site" },
+                    { name: "Rive", url: "https://search.brave.com/search?q=Rive", icon: "fa-solid fa-play", color: "text-indigo-400", desc: "Streaming site" },
+                    { name: "CorsFlix", url: "https://search.brave.com/search?q=CorsFlix", icon: "fa-solid fa-play", color: "text-rose-400", desc: "Streaming site" },
+                    { name: "GOATED", url: "https://search.brave.com/search?q=GOATED", icon: "fa-solid fa-play", color: "text-emerald-400", desc: "Streaming site" },
+                    { name: "Flixer", url: "https://search.brave.com/search?q=Flixer", icon: "fa-solid fa-play", color: "text-orange-400", desc: "Streaming site" },
+                    { name: "Hexa", url: "https://search.brave.com/search?q=Hexa", icon: "fa-solid fa-play", color: "text-teal-400", desc: "Streaming site" },
+                    { name: "67Movies", url: "https://search.brave.com/search?q=67Movies", icon: "fa-solid fa-play", color: "text-blue-500", desc: "Streaming site" },
+                    { name: "Phantom Flix", url: "https://search.brave.com/search?q=Phantom Flix", icon: "fa-solid fa-play", color: "text-purple-500", desc: "Streaming site" },
+                    { name: "Coreflix", url: "https://search.brave.com/search?q=Coreflix", icon: "fa-solid fa-play", color: "text-green-500", desc: "Streaming site" },
+                    { name: "bCine", url: "https://search.brave.com/search?q=bCine", icon: "fa-solid fa-play", color: "text-red-500", desc: "Streaming site" },
+                    { name: "Meow TV", url: "https://search.brave.com/search?q=Meow TV", icon: "fa-solid fa-play", color: "text-yellow-500", desc: "Streaming site" },
+                    { name: "FlickyStream", url: "https://search.brave.com/search?q=FlickyStream", icon: "fa-solid fa-play", color: "text-pink-500", desc: "Streaming site" },
+                    { name: "CineMora", url: "https://search.brave.com/search?q=CineMora", icon: "fa-solid fa-play", color: "text-cyan-500", desc: "Streaming site" },
+                    { name: "ShuttleTV", url: "https://search.brave.com/search?q=ShuttleTV", icon: "fa-solid fa-play", color: "text-indigo-500", desc: "Streaming site" },
+                    { name: "TouStream", url: "https://search.brave.com/search?q=TouStream", icon: "fa-solid fa-play", color: "text-rose-500", desc: "Streaming site" },
+                    { name: "Vyla", url: "https://search.brave.com/search?q=Vyla", icon: "fa-solid fa-play", color: "text-emerald-500", desc: "Streaming site" },
+                    { name: "Movie Night", url: "https://search.brave.com/search?q=Movie Night", icon: "fa-solid fa-play", color: "text-orange-500", desc: "Streaming site" },
+                    { name: "ArrowTV", url: "https://search.brave.com/search?q=ArrowTV", icon: "fa-solid fa-play", color: "text-teal-500", desc: "Streaming site" },
+                    { name: "Cinezo", url: "https://search.brave.com/search?q=Cinezo", icon: "fa-solid fa-play", color: "text-blue-300", desc: "Streaming site" },
+                    { name: "Flikhub", url: "https://search.brave.com/search?q=Flikhub", icon: "fa-solid fa-play", color: "text-purple-300", desc: "Streaming site" },
+                    { name: "Moovie", url: "https://search.brave.com/search?q=Moovie", icon: "fa-solid fa-play", color: "text-green-300", desc: "Streaming site" },
+                    { name: "SpenFlix", url: "https://search.brave.com/search?q=SpenFlix", icon: "fa-solid fa-play", color: "text-red-300", desc: "Streaming site" },
+                    { name: "Cinetaro", url: "https://search.brave.com/search?q=Cinetaro", icon: "fa-solid fa-play", color: "text-yellow-300", desc: "Streaming site" },
+                    { name: "OpStream", url: "https://search.brave.com/search?q=OpStream", icon: "fa-solid fa-play", color: "text-pink-300", desc: "Streaming site" },
+                    { name: "Shiopa", url: "https://search.brave.com/search?q=Shiopa", icon: "fa-solid fa-play", color: "text-cyan-300", desc: "Streaming site" },
+                    { name: "VidPlay", url: "https://search.brave.com/search?q=VidPlay", icon: "fa-solid fa-play", color: "text-indigo-300", desc: "Streaming site" },
+                    { name: "7Movies", url: "https://search.brave.com/search?q=7Movies", icon: "fa-solid fa-play", color: "text-rose-300", desc: "Streaming site" },
+                    { name: "MovieBite", url: "https://search.brave.com/search?q=MovieBite", icon: "fa-solid fa-play", color: "text-emerald-300", desc: "Streaming site" },
+                    { name: "Cinegram", url: "https://search.brave.com/search?q=Cinegram", icon: "fa-solid fa-play", color: "text-orange-300", desc: "Streaming site" },
+                    { name: "Movish", url: "https://search.brave.com/search?q=Movish", icon: "fa-solid fa-play", color: "text-teal-300", desc: "Streaming site" },
+                    { name: "Latest Movies", url: "https://search.brave.com/search?q=Latest Movies", icon: "fa-solid fa-play", color: "text-blue-400", desc: "Streaming site" },
+                    { name: "Chillflix", url: "https://search.brave.com/search?q=Chillflix", icon: "fa-solid fa-play", color: "text-purple-400", desc: "Streaming site" },
+                    { name: "Cinemove", url: "https://search.brave.com/search?q=Cinemove", icon: "fa-solid fa-play", color: "text-green-400", desc: "Streaming site" },
+                    { name: "Overlook", url: "https://search.brave.com/search?q=Overlook", icon: "fa-solid fa-play", color: "text-red-400", desc: "Streaming site" },
+                    { name: "Stigstream", url: "https://search.brave.com/search?q=Stigstream", icon: "fa-solid fa-play", color: "text-yellow-400", desc: "Streaming site" },
+                    { name: "Cineapse", url: "https://search.brave.com/search?q=Cineapse", icon: "fa-solid fa-play", color: "text-pink-400", desc: "Streaming site" },
+                    { name: "All You Can Watch", url: "https://search.brave.com/search?q=All You Can Watch", icon: "fa-solid fa-play", color: "text-cyan-400", desc: "Streaming site" },
+                    { name: "Willow", url: "https://search.brave.com/search?q=Willow", icon: "fa-solid fa-play", color: "text-indigo-400", desc: "Streaming site" },
+                    { name: "Streamo", url: "https://search.brave.com/search?q=Streamo", icon: "fa-solid fa-play", color: "text-rose-400", desc: "Streaming site" },
+                    { name: "TonkaCine", url: "https://search.brave.com/search?q=TonkaCine", icon: "fa-solid fa-play", color: "text-emerald-400", desc: "Streaming site" },
+                    { name: "Vivarium", url: "https://search.brave.com/search?q=Vivarium", icon: "fa-solid fa-play", color: "text-orange-400", desc: "Streaming site" },
+                    { name: "Moonflix", url: "https://search.brave.com/search?q=Moonflix", icon: "fa-solid fa-play", color: "text-teal-400", desc: "Streaming site" },
+                    { name: "Flixtrz", url: "https://search.brave.com/search?q=Flixtrz", icon: "fa-solid fa-play", color: "text-blue-500", desc: "Streaming site" },
+                    { name: "CineBolt", url: "https://search.brave.com/search?q=CineBolt", icon: "fa-solid fa-play", color: "text-purple-500", desc: "Streaming site" },
+                    { name: "ZXCSTREAM", url: "https://search.brave.com/search?q=ZXCSTREAM", icon: "fa-solid fa-play", color: "text-green-500", desc: "Streaming site" },
+                    { name: "FRAME", url: "https://search.brave.com/search?q=FRAME", icon: "fa-solid fa-play", color: "text-red-500", desc: "Streaming site" },
+                    { name: "SanuFlix", url: "https://search.brave.com/search?q=SanuFlix", icon: "fa-solid fa-play", color: "text-yellow-500", desc: "Streaming site" },
+                    { name: "CinePro", url: "https://search.brave.com/search?q=CinePro", icon: "fa-solid fa-play", color: "text-pink-500", desc: "Streaming site" },
+                    { name: "SMovies", url: "https://search.brave.com/search?q=SMovies", icon: "fa-solid fa-play", color: "text-cyan-500", desc: "Streaming site" },
+                    { name: "CineFlix", url: "https://search.brave.com/search?q=CineFlix", icon: "fa-solid fa-play", color: "text-indigo-500", desc: "Streaming site" },
+                    { name: "AniCine", url: "https://search.brave.com/search?q=AniCine", icon: "fa-solid fa-play", color: "text-rose-500", desc: "Streaming site" },
+                    { name: "Nextbox", url: "https://search.brave.com/search?q=Nextbox", icon: "fa-solid fa-play", color: "text-emerald-500", desc: "Streaming site" },
+                    { name: "Cinema.BZ", url: "https://search.brave.com/search?q=Cinema.BZ", icon: "fa-solid fa-play", color: "text-orange-500", desc: "Streaming site" },
+                    { name: "Smashystream", url: "https://search.brave.com/search?q=Smashystream", icon: "fa-solid fa-play", color: "text-teal-500", desc: "Streaming site" },
+                    { name: "Sleepy", url: "https://search.brave.com/search?q=Sleepy", icon: "fa-solid fa-play", color: "text-blue-300", desc: "Streaming site" },
+                    { name: "BingeBang", url: "https://search.brave.com/search?q=BingeBang", icon: "fa-solid fa-play", color: "text-purple-300", desc: "Streaming site" },
+                    { name: "NomorFlix", url: "https://search.brave.com/search?q=NomorFlix", icon: "fa-solid fa-play", color: "text-green-300", desc: "Streaming site" },
+                    { name: "DioStream", url: "https://search.brave.com/search?q=DioStream", icon: "fa-solid fa-play", color: "text-red-300", desc: "Streaming site" },
+                    { name: "NOVA", url: "https://search.brave.com/search?q=NOVA", icon: "fa-solid fa-play", color: "text-yellow-300", desc: "Streaming site" },
+                    { name: "FlyStream", url: "https://search.brave.com/search?q=FlyStream", icon: "fa-solid fa-play", color: "text-pink-300", desc: "Streaming site" },
+                    { name: "NetPlay", url: "https://search.brave.com/search?q=NetPlay", icon: "fa-solid fa-play", color: "text-cyan-300", desc: "Streaming site" },
+                    { name: "Cinelove", url: "https://search.brave.com/search?q=Cinelove", icon: "fa-solid fa-play", color: "text-indigo-300", desc: "Streaming site" },
+                    { name: "Screenscape", url: "https://search.brave.com/search?q=Screenscape", icon: "fa-solid fa-play", color: "text-rose-300", desc: "Streaming site" },
+                    { name: "Surface Stream", url: "https://search.brave.com/search?q=Surface Stream", icon: "fa-solid fa-play", color: "text-emerald-300", desc: "Streaming site" },
+                    { name: "Mapple.tv", url: "https://search.brave.com/search?q=Mapple.tv", icon: "fa-solid fa-play", color: "text-orange-300", desc: "Streaming site" },
+                    { name: "Apexmovies", url: "https://search.brave.com/search?q=Apexmovies", icon: "fa-solid fa-play", color: "text-teal-300", desc: "Streaming site" },
+                    { name: "Watchott", url: "https://search.brave.com/search?q=Watchott", icon: "fa-solid fa-play", color: "text-blue-400", desc: "Streaming site" },
+                    { name: "EmnexMovies", url: "https://search.brave.com/search?q=EmnexMovies", icon: "fa-solid fa-play", color: "text-purple-400", desc: "Streaming site" },
+                    { name: "Stream Vaults", url: "https://search.brave.com/search?q=Stream Vaults", icon: "fa-solid fa-play", color: "text-green-400", desc: "Streaming site" },
+                    { name: "ReelStream", url: "https://search.brave.com/search?q=ReelStream", icon: "fa-solid fa-play", color: "text-red-400", desc: "Streaming site" },
+                    { name: "GaiaFlix", url: "https://search.brave.com/search?q=GaiaFlix", icon: "fa-solid fa-play", color: "text-yellow-400", desc: "Streaming site" },
+                    { name: "Zencine", url: "https://search.brave.com/search?q=Zencine", icon: "fa-solid fa-play", color: "text-pink-400", desc: "Streaming site" },
+                    { name: "Nxsha", url: "https://search.brave.com/search?q=Nxsha", icon: "fa-solid fa-play", color: "text-cyan-400", desc: "Streaming site" },
+                    { name: "Vegeta TV", url: "https://search.brave.com/search?q=Vegeta TV", icon: "fa-solid fa-play", color: "text-indigo-400", desc: "Streaming site" },
+                    { name: "Play Torrio", url: "https://search.brave.com/search?q=Play Torrio", icon: "fa-solid fa-play", color: "text-rose-400", desc: "Streaming site" },
+                    { name: "mov-cli", url: "https://search.brave.com/search?q=mov-cli", icon: "fa-solid fa-terminal", color: "text-emerald-400", desc: "Command line tool" },
+                    { name: "Aether", url: "https://search.brave.com/search?q=Aether", icon: "fa-solid fa-play", color: "text-orange-400", desc: "Streaming site" },
+                    { name: "Z-Stream", url: "https://search.brave.com/search?q=Z-Stream", icon: "fa-solid fa-play", color: "text-teal-400", desc: "Streaming site" },
+                    { name: "Basement", url: "https://search.brave.com/search?q=Basement", icon: "fa-solid fa-play", color: "text-blue-500", desc: "Streaming site" },
+                    { name: "StreamWatch", url: "https://search.brave.com/search?q=StreamWatch", icon: "fa-solid fa-play", color: "text-purple-500", desc: "Streaming site" },
+                    { name: "AfterStream", url: "https://search.brave.com/search?q=AfterStream", icon: "fa-solid fa-play", color: "text-green-500", desc: "Streaming site" },
+                    { name: "Cinevaro", url: "https://search.brave.com/search?q=Cinevaro", icon: "fa-solid fa-play", color: "text-red-500", desc: "Streaming site" },
+                    { name: "IceFY", url: "https://search.brave.com/search?q=IceFY", icon: "fa-solid fa-play", color: "text-yellow-500", desc: "Streaming site" },
+                    { name: "peestream", url: "https://search.brave.com/search?q=peestream", icon: "fa-solid fa-play", color: "text-pink-500", desc: "Streaming site" },
+                    { name: "EE3", url: "https://search.brave.com/search?q=EE3", icon: "fa-solid fa-play", color: "text-cyan-500", desc: "Streaming site" },
+                    { name: "RIPS", url: "https://search.brave.com/search?q=RIPS", icon: "fa-solid fa-play", color: "text-indigo-500", desc: "Streaming site" },
+                    { name: "Bingr", url: "https://search.brave.com/search?q=Bingr", icon: "fa-solid fa-play", color: "text-rose-500", desc: "Streaming site" },
+                    { name: "NEPU", url: "https://search.brave.com/search?q=NEPU", icon: "fa-solid fa-play", color: "text-emerald-500", desc: "Streaming site" },
+                    { name: "Streaming Unity", url: "https://search.brave.com/search?q=Streaming Unity", icon: "fa-solid fa-play", color: "text-orange-500", desc: "Streaming site" },
+                    { name: "Ernax", url: "https://search.brave.com/search?q=Ernax", icon: "fa-solid fa-play", color: "text-teal-500", desc: "Streaming site" },
+                    { name: "VaultPlayer", url: "https://search.brave.com/search?q=VaultPlayer", icon: "fa-solid fa-play", color: "text-blue-300", desc: "Streaming site" },
+                    { name: "CinemaCity", url: "https://search.brave.com/search?q=CinemaCity", icon: "fa-solid fa-play", color: "text-purple-300", desc: "Streaming site" },
+                    { name: "RidoMovies", url: "https://search.brave.com/search?q=RidoMovies", icon: "fa-solid fa-play", color: "text-green-300", desc: "Streaming site" },
+                    { name: "Filmo", url: "https://search.brave.com/search?q=Filmo", icon: "fa-solid fa-play", color: "text-red-300", desc: "Streaming site" },
+                    { name: "AZMovies", url: "https://search.brave.com/search?q=AZMovies", icon: "fa-solid fa-play", color: "text-yellow-300", desc: "Streaming site" },
+                    { name: "OnionPlay", url: "https://search.brave.com/search?q=OnionPlay", icon: "fa-solid fa-play", color: "text-pink-300", desc: "Streaming site" },
+                    { name: "ShowBox", url: "https://search.brave.com/search?q=ShowBox", icon: "fa-solid fa-play", color: "text-cyan-300", desc: "Streaming site" },
+                    { name: "UniqueStream", url: "https://search.brave.com/search?q=UniqueStream", icon: "fa-solid fa-play", color: "text-indigo-300", desc: "Streaming site" },
+                    { name: "BFLIX", url: "https://search.brave.com/search?q=BFLIX", icon: "fa-solid fa-play", color: "text-rose-300", desc: "Streaming site" },
+                    { name: "Fshare TV", url: "https://search.brave.com/search?q=Fshare TV", icon: "fa-solid fa-play", color: "text-emerald-300", desc: "Streaming site" },
+                    { name: "MovieNestBD", url: "https://search.brave.com/search?q=MovieNestBD", icon: "fa-solid fa-play", color: "text-orange-300", desc: "Streaming site" },
+                    { name: "M4uHD", url: "https://search.brave.com/search?q=M4uHD", icon: "fa-solid fa-play", color: "text-teal-300", desc: "Streaming site" },
+                    { name: "Levidia", url: "https://search.brave.com/search?q=Levidia", icon: "fa-solid fa-play", color: "text-blue-400", desc: "Streaming site" },
+                    { name: "SubSL", url: "https://search.brave.com/search?q=SubSL", icon: "fa-solid fa-play", color: "text-purple-400", desc: "Streaming site" },
+                    { name: "PrimeWire", url: "https://search.brave.com/search?q=PrimeWire", icon: "fa-solid fa-play", color: "text-green-400", desc: "Streaming site" },
+                    { name: "YesMovie", url: "https://search.brave.com/search?q=YesMovie", icon: "fa-solid fa-play", color: "text-red-400", desc: "Streaming site" },
+                    { name: "ProjectFreeTV", url: "https://search.brave.com/search?q=ProjectFreeTV", icon: "fa-solid fa-play", color: "text-yellow-400", desc: "Streaming site" },
+                    { name: "HollyMovieHD", url: "https://search.brave.com/search?q=HollyMovieHD", icon: "fa-solid fa-play", color: "text-pink-400", desc: "Streaming site" },
+                    { name: "Downloads-Anymovies", url: "https://search.brave.com/search?q=Downloads-Anymovies", icon: "fa-solid fa-play", color: "text-cyan-400", desc: "Streaming site" },
+                    { name: "MovieBox", url: "https://search.brave.com/search?q=MovieBox", icon: "fa-solid fa-play", color: "text-indigo-400", desc: "Streaming site" },
+                    { name: "LookMovie", url: "https://search.brave.com/search?q=LookMovie", icon: "fa-solid fa-play", color: "text-rose-400", desc: "Streaming site" },
+                    { name: "Gir Society", url: "https://search.brave.com/search?q=Gir Society", icon: "fa-solid fa-play", color: "text-emerald-400", desc: "Streaming site" },
+                    { name: "1Shows", url: "https://search.brave.com/search?q=1Shows", icon: "fa-solid fa-play", color: "text-orange-400", desc: "Streaming site" },
+                    { name: "1Flex", url: "https://search.brave.com/search?q=1Flex", icon: "fa-solid fa-play", color: "text-teal-400", desc: "Streaming site" },
+                    { name: "1Tube", url: "https://search.brave.com/search?q=1Tube", icon: "fa-solid fa-play", color: "text-blue-500", desc: "Streaming site" },
+                    { name: "CinemaOS", url: "https://search.brave.com/search?q=CinemaOS", icon: "fa-solid fa-play", color: "text-purple-500", desc: "Streaming site" },
+                    { name: "NoirX", url: "https://search.brave.com/search?q=NoirX", icon: "fa-solid fa-play", color: "text-green-500", desc: "Streaming site" },
+                    { name: "AuroraScreen", url: "https://search.brave.com/search?q=AuroraScreen", icon: "fa-solid fa-play", color: "text-red-500", desc: "Streaming site" },
+                    { name: "ZetMoon", url: "https://search.brave.com/search?q=ZetMoon", icon: "fa-solid fa-play", color: "text-yellow-500", desc: "Streaming site" },
+                    { name: "Primeshows", url: "https://search.brave.com/search?q=Primeshows", icon: "fa-solid fa-play", color: "text-pink-500", desc: "Streaming site" },
+                    { name: "NetShows", url: "https://search.brave.com/search?q=NetShows", icon: "fa-solid fa-play", color: "text-cyan-500", desc: "Streaming site" },
+                    { name: "Youshows", url: "https://search.brave.com/search?q=Youshows", icon: "fa-solid fa-play", color: "text-indigo-500", desc: "Streaming site" },
+                    { name: "Anixtv", url: "https://search.brave.com/search?q=Anixtv", icon: "fa-solid fa-play", color: "text-rose-500", desc: "Streaming site" },
+                    { name: "HydraHD", url: "https://search.brave.com/search?q=HydraHD", icon: "fa-solid fa-play", color: "text-emerald-500", desc: "Streaming site" },
+                    { name: "Fireflix", url: "https://search.brave.com/search?q=Fireflix", icon: "fa-solid fa-play", color: "text-orange-500", desc: "Streaming site" },
+                    { name: "Vidbox", url: "https://search.brave.com/search?q=Vidbox", icon: "fa-solid fa-play", color: "text-teal-500", desc: "Streaming site" },
+                    { name: "Streamr", url: "https://search.brave.com/search?q=Streamr", icon: "fa-solid fa-play", color: "text-blue-300", desc: "Streaming site" },
+                    { name: "CineWave", url: "https://search.brave.com/search?q=CineWave", icon: "fa-solid fa-play", color: "text-purple-300", desc: "Streaming site" },
+                    { name: "rizzking movies", url: "https://search.brave.com/search?q=rizzking movies", icon: "fa-solid fa-play", color: "text-green-300", desc: "Streaming site" },
+                    { name: "Youflex", url: "https://search.brave.com/search?q=Youflex", icon: "fa-solid fa-play", color: "text-red-300", desc: "Streaming site" },
+                    { name: "Flixzy", url: "https://search.brave.com/search?q=Flixzy", icon: "fa-solid fa-play", color: "text-yellow-300", desc: "Streaming site" },
+                    { name: "FilmCave", url: "https://search.brave.com/search?q=FilmCave", icon: "fa-solid fa-play", color: "text-pink-300", desc: "Streaming site" },
+                    { name: "Flixway", url: "https://search.brave.com/search?q=Flixway", icon: "fa-solid fa-play", color: "text-cyan-300", desc: "Streaming site" },
+                    { name: "321Movies", url: "https://search.brave.com/search?q=321Movies", icon: "fa-solid fa-play", color: "text-indigo-300", desc: "Streaming site" },
+                    { name: "KiraStreams", url: "https://search.brave.com/search?q=KiraStreams", icon: "fa-solid fa-play", color: "text-rose-300", desc: "Streaming site" },
+                    { name: "Redflix", url: "https://search.brave.com/search?q=Redflix", icon: "fa-solid fa-play", color: "text-emerald-300", desc: "Streaming site" },
+                    { name: "CineHub", url: "https://search.brave.com/search?q=CineHub", icon: "fa-solid fa-play", color: "text-orange-300", desc: "Streaming site" },
+                    { name: "Flyflix", url: "https://search.brave.com/search?q=Flyflix", icon: "fa-solid fa-play", color: "text-teal-300", desc: "Streaming site" },
+                    { name: "1PrimeShows", url: "https://search.brave.com/search?q=1PrimeShows", icon: "fa-solid fa-play", color: "text-blue-400", desc: "Streaming site" },
+                    { name: "FluxTV", url: "https://search.brave.com/search?q=FluxTV", icon: "fa-solid fa-play", color: "text-purple-400", desc: "Streaming site" },
+                    { name: "CineVibe", url: "https://search.brave.com/search?q=CineVibe", icon: "fa-solid fa-play", color: "text-green-400", desc: "Streaming site" },
+                    { name: "VibeMax", url: "https://search.brave.com/search?q=VibeMax", icon: "fa-solid fa-play", color: "text-red-400", desc: "Streaming site" },
+                    { name: "MovieFY", url: "https://search.brave.com/search?q=MovieFY", icon: "fa-solid fa-play", color: "text-yellow-400", desc: "Streaming site" },
+                    { name: "Flixvo", url: "https://search.brave.com/search?q=Flixvo", icon: "fa-solid fa-play", color: "text-pink-400", desc: "Streaming site" },
+                    { name: "BoredFlix", url: "https://search.brave.com/search?q=BoredFlix", icon: "fa-solid fa-play", color: "text-cyan-400", desc: "Streaming site" },
+                    { name: "Can", url: "https://search.brave.com/search?q=Can", icon: "fa-solid fa-play", color: "text-indigo-400", desc: "Streaming site" }
+                ]
+            }
+        ];
 
-        document.getElementById('add-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const desc = document.getElementById('desc').value;
-            const amount = parseFloat(document.getElementById('amt').value);
-            const payer = document.getElementById('payer').value;
+        const dashboardContainer = document.getElementById('dashboardContainer');
+        const categoryNav = document.getElementById('categoryNav');
+        const noResultsMessage = document.getElementById('noResults');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileBtn = document.getElementById('closeMobileBtn');
+        const mainScrollArea = document.getElementById('mainScrollArea');
+        const totalSitesCount = document.getElementById('totalSitesCount');
 
-            expenses.push({ id: Date.now(), desc, amount, payer });
+        function initDashboard() {
+            renderSidebar();
+            renderDashboard();
+            setupEventListeners();
+            countTotalSites();
             
-            document.getElementById('desc').value = '';
-            document.getElementById('amt').value = '';
-            document.getElementById('desc').focus();
-            
-            processData();
-        });
-
-        function deleteExpense(id) {
-            expenses = expenses.filter(e => e.id !== id);
-            processData();
-        }
-
-        function processData() {
-            let total = 0;
-            let paidMap = { "Omm": 0, "Satyapragnya": 0, "Biswaranjan": 0, "Neeraj": 0 };
-            
-            expenses.forEach(exp => {
-                total += exp.amount;
-                paidMap[exp.payer] += exp.amount;
-            });
-
-            const perHead = total / 4;
-            let debtors = [];
-            let creditors = [];
-
-            friends.forEach(f => {
-                let net = paidMap[f] - perHead;
-                if(net < -0.01) debtors.push({ name: f, amount: Math.abs(net) });
-                else if(net > 0.01) creditors.push({ name: f, amount: net });
-            });
-
-            debtors.sort((a,b) => b.amount - a.amount);
-            creditors.sort((a,b) => b.amount - a.amount);
-
-            let settlements = [];
-            let i = 0, j = 0;
-
-            while(i < debtors.length && j < creditors.length) {
-                let transfer = Math.min(debtors[i].amount, creditors[j].amount);
-                if(transfer > 0.01) {
-                    settlements.push({
-                        from: debtors[i].name,
-                        to: creditors[j].name,
-                        amount: Math.round(transfer)
-                    });
+            setTimeout(() => {
+                if(window.location.hash) {
+                    const id = window.location.hash.substring(1);
+                    if(id.startsWith('section-')) {
+                         scrollToSection(id, null);
+                    }
                 }
-                debtors[i].amount -= transfer;
-                creditors[j].amount -= transfer;
-                
-                if(debtors[i].amount < 0.01) i++;
-                if(creditors[j].amount < 0.01) j++;
-            }
-
-            renderUI(total, perHead, settlements);
+            }, 100);
         }
 
-        function renderUI(total, perHead, settlements) {
-            document.getElementById('ui-total').innerText = `₹${Math.round(total)}`;
+        function countTotalSites() {
+            let total = 0;
+            websiteData.forEach(cat => total += cat.links.length);
+            totalSitesCount.innerText = total;
+        }
+
+        function renderSidebar() {
+            categoryNav.innerHTML = '';
             
-            const setEl = document.getElementById('ui-settlements');
-            if(expenses.length === 0) {
-                setEl.innerHTML = '<p class="text-center text-sm text-slate-400 py-3 font-light">Awaiting first transaction...</p>';
-            } else if (settlements.length === 0) {
-                setEl.innerHTML = '<div class="flex items-center justify-center gap-2 text-[#16A34A] font-medium py-3 bg-[#16A34A]/10 rounded-xl border border-[#16A34A]/20">All settled up!</div>';
-            } else {
-                setEl.innerHTML = settlements.map(s => `
-                    <div class="flex items-center justify-between text-sm expense-card-enter bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-medium text-[#DC2626]">${s.from}</span>
-                            <span class="text-slate-400 text-xs">-></span>
-                            <span class="font-medium text-[#16A34A]">${s.to}</span>
-                        </div>
-                        <span class="font-bold text-[#2563EB] bg-[#2563EB]/10 px-2.5 py-1 rounded-lg">₹${s.amount}</span>
+            categoryNav.innerHTML += `
+                <a href="#" onclick="scrollToSection('top', event)" class="category-link active flex items-center gap-3 px-4 py-3 rounded-xl text-white bg-brand-500/10 border border-brand-500/20 transition-all mb-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-border-all text-sm"></i>
                     </div>
-                `).join('');
-            }
+                    <span class="font-medium text-sm">All Categories</span>
+                </a>
+            `;
 
-            const histEl = document.getElementById('ui-history');
-            histEl.innerHTML = expenses.slice().reverse().map(e => `
-                <div class="flex justify-between items-center py-3 border-b border-slate-100 last:border-0 group">
-                    <div>
-                        <p class="text-sm font-medium text-slate-700">${e.desc}</p>
-                        <p class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Paid by <span class="text-[#4F46E5] font-semibold">${e.payer}</span></p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-semibold text-slate-800">₹${e.amount}</span>
-                        <button onclick="deleteExpense(${e.id})" class="text-slate-300 hover:text-[#DC2626] transition-colors p-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+            websiteData.forEach(section => {
+                categoryNav.innerHTML += `
+                    <a href="#section-${section.id}" onclick="scrollToSection('section-${section.id}', event)" class="category-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/5 transition-all group">
+                        <div class="w-8 h-8 rounded-lg bg-dark-800 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${section.icon} ${section.color} text-sm"></i>
+                        </div>
+                        <span class="font-medium text-sm">${section.category}</span>
+                    </a>
+                `;
+            });
         }
 
-        function shareToGroup() {
-            if(expenses.length === 0) {
-                showToast("Add an expense first!", "#DC2626"); 
+        function renderDashboard(searchTerm = "") {
+            dashboardContainer.innerHTML = '';
+            let hasResults = false;
+            const term = searchTerm.toLowerCase();
+
+            websiteData.forEach((section, index) => {
+                const filteredLinks = section.links.filter(link => 
+                    link.name.toLowerCase().includes(term) || 
+                    link.desc.toLowerCase().includes(term) ||
+                    section.category.toLowerCase().includes(term)
+                );
+
+                if (filteredLinks.length > 0) {
+                    hasResults = true;
+                    
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.id = `section-${section.id}`;
+                    sectionDiv.className = "scroll-mt-24 md:scroll-mt-8 fade-enter";
+                    sectionDiv.style.animationDelay = `${index * 0.1}s`;
+                    
+                    let sectionTitle = `
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-dark-800 border border-white/5 flex items-center justify-center shadow-lg relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
+                                <i class="fa-solid ${section.icon} ${section.color} text-xl relative z-10"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">${section.category}</h3>
+                                <p class="text-xs text-slate-500">${filteredLinks.length} items</p>
+                            </div>
+                            <div class="h-px bg-gradient-to-r from-slate-700 to-transparent flex-grow ml-4"></div>
+                        </div>
+                    `;
+
+                    // Injection of custom warning notice
+                    if (section.notice) {
+                        sectionTitle += `
+                        <div class="mb-6 bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i>
+                            <p class="text-sm text-slate-300 leading-relaxed">${section.notice}</p>
+                        </div>
+                        `;
+                    }
+                    
+                    const gridDiv = document.createElement('div');
+                    gridDiv.className = 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5';
+                    
+                    filteredLinks.forEach(link => {
+                        const card = `
+                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 md:p-5 flex flex-col group h-full relative overflow-hidden outline-none focus:ring-2 focus:ring-brand-500">
+                                <div class="flex items-start justify-between mb-3 z-10">
+                                    <div class="w-12 h-12 rounded-xl bg-dark-800/80 border border-white/5 flex items-center justify-center flex-shrink-0 group-hover:-translate-y-1 group-hover:scale-110 transition-all duration-300 shadow-inner">
+                                        <i class="${link.icon} text-xl ${link.color}"></i>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                </div>
+                                <div class="mt-auto z-10">
+                                    <h4 class="text-base font-bold text-slate-100 truncate group-hover:text-white transition-colors mb-1">${link.name}</h4>
+                                    <p class="text-xs text-slate-500 line-clamp-2">${link.desc}</p>
+                                </div>
+                                <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-white/5 rounded-full blur-xl group-hover:bg-brand-500/10 transition-colors z-0"></div>
+                            </a>
+                        `;
+                        gridDiv.innerHTML += card;
+                    });
+
+                    sectionDiv.innerHTML = sectionTitle;
+                    sectionDiv.appendChild(gridDiv);
+                    dashboardContainer.appendChild(sectionDiv);
+                }
+            });
+
+            if (hasResults) {
+                noResultsMessage.classList.add('hidden');
+                dashboardContainer.classList.remove('hidden');
+            } else {
+                noResultsMessage.classList.remove('hidden');
+                dashboardContainer.classList.add('hidden');
+            }
+
+            setTimeout(updateSidebarActiveState, 50);
+        }
+
+        function setupEventListeners() {
+            searchInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                renderDashboard(val);
+                
+                if (val.length > 0) {
+                    clearSearchBtn.classList.remove('hidden');
+                } else {
+                    clearSearchBtn.classList.add('hidden');
+                }
+            });
+
+            const toggleMobileMenu = () => {
+                sidebar.classList.toggle('hidden');
+                sidebar.classList.toggle('absolute');
+                sidebar.classList.toggle('w-full');
+            };
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            closeMobileBtn.addEventListener('click', toggleMobileMenu);
+
+            mainScrollArea.addEventListener('scroll', () => {
+                if(!window.scrollTimeout) {
+                    window.scrollTimeout = setTimeout(() => {
+                        updateSidebarActiveState();
+                        window.scrollTimeout = null;
+                    }, 50);
+                }
+            });
+        }
+
+        function scrollToSection(id, event) {
+            if(event) event.preventDefault();
+            
+            if(window.innerWidth < 768 && !sidebar.classList.contains('hidden')) {
+                sidebar.classList.add('hidden');
+            }
+
+            if (id === 'top') {
+                mainScrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+                history.pushState(null, null, ' ');
                 return;
             }
 
-            let total = 0;
-            expenses.forEach(e => total += e.amount);
-            let perHead = total / 4;
-            
-            // Premium structured format based on user request (Emojis Removed)
-            let message = `ASTRASPLIT • Trip Summary\n`;
-            message += `━━━━━━━━━━━━━━━━━━\n`;
-            message += `Total Spent: ₹${Math.round(total)}\n`;
-            message += `Split Between: 4 Members\n`;
-            message += `Per Person: ₹${Math.round(perHead)}\n`;
-            message += `━━━━━━━━━━━━━━━━━━\n`;
-            message += `Expenses Recorded\n`;
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = window.innerWidth < 768 ? 80 : 30; 
+                mainScrollArea.scrollTo({
+                    top: element.offsetTop - offset,
+                    behavior: 'smooth'
+                });
+                history.pushState(null, null, `#${id}`);
+            }
+        }
 
-            expenses.forEach((e) => {
-                message += `• ${e.desc} — ₹${e.amount}\n`;
-                message += `Paid by: ${e.payer}\n`;
+        function updateSidebarActiveState() {
+            if(searchInput.value.length > 0) return;
+
+            const scrollPosition = mainScrollArea.scrollTop;
+            const sections = document.querySelectorAll('#dashboardContainer > div');
+            const links = document.querySelectorAll('.category-link');
+
+            links.forEach(link => {
+                link.classList.remove('active', 'bg-brand-500/10', 'text-white', 'border-brand-500/20');
+                link.classList.add('text-slate-400', 'border-transparent');
+                
+                const iconDiv = link.querySelector('div');
+                if(iconDiv) {
+                    iconDiv.classList.remove('bg-brand-500/20', 'text-brand-400');
+                    iconDiv.classList.add('bg-dark-800');
+                }
             });
 
-            message += `━━━━━━━━━━━━━━━━━━\n`;
-            message += `Final Settlement\n`;
-            
-            let paidMap = { "Omm": 0, "Satyapragnya": 0, "Biswaranjan": 0, "Neeraj": 0 };
-            expenses.forEach(exp => paidMap[exp.payer] += exp.amount);
-            
-            let debtors = [], creditors = [];
-            friends.forEach(f => {
-                let net = paidMap[f] - perHead;
-                if(net < -0.01) debtors.push({ name: f, amount: Math.abs(net) });
-                else if(net > 0.01) creditors.push({ name: f, amount: net });
+            if (scrollPosition < 50) {
+                if(links[0]) {
+                    links[0].classList.add('active', 'bg-brand-500/10', 'text-white', 'border-brand-500/20');
+                    links[0].classList.remove('text-slate-400', 'border-transparent');
+                    const iconDiv = links[0].querySelector('div');
+                    if(iconDiv) {
+                        iconDiv.classList.remove('bg-dark-800');
+                        iconDiv.classList.add('bg-brand-500/20', 'text-brand-400');
+                    }
+                }
+                return;
+            }
+
+            let currentSectionId = '';
+            const buffer = window.innerWidth < 768 ? 120 : 80; 
+
+            sections.forEach(section => {
+                if (section.offsetTop - buffer <= scrollPosition) {
+                    currentSectionId = section.id;
+                }
             });
-            
-            debtors.sort((a,b) => b.amount - a.amount);
-            creditors.sort((a,b) => b.amount - a.amount);
-            
-            let settlementCount = 0;
-            let i = 0, j = 0;
-            
-            while(i < debtors.length && j < creditors.length) {
-                let t = Math.min(debtors[i].amount, creditors[j].amount);
-                if(t > 0.01) {
-                    message += `• ${debtors[i].name} -> ₹${Math.round(t)} to ${creditors[j].name}\n`;
-                    settlementCount++;
+
+            if (currentSectionId) {
+                const activeLink = document.querySelector(`.category-link[href="#${currentSectionId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active', 'bg-brand-500/10', 'text-white', 'border-brand-500/20');
+                    activeLink.classList.remove('text-slate-400', 'border-transparent');
+                    
+                    const iconDiv = activeLink.querySelector('div');
+                    if(iconDiv) {
+                        iconDiv.classList.remove('bg-dark-800');
+                        iconDiv.classList.add('bg-brand-500/20', 'text-brand-400');
+                    }
                 }
-                debtors[i].amount -= t;
-                creditors[j].amount -= t;
-                if(debtors[i].amount < 0.01) i++;
-                if(creditors[j].amount < 0.01) j++;
             }
-
-            if(settlementCount === 0) {
-                message += `All settled up!\n`;
-            }
-            
-            message += `━━━━━━━━━━━━━━━━━━\n`;
-            message += `Settlement Optimized\n`;
-            message += `Powered by ASTRASPLIT`;
-
-            // Final bulletproof encoding of the single string
-            const encodedMessage = encodeURIComponent(message);
-            
-            showToast("Opening WhatsApp...", "#16A34A"); 
-            
-            // wa.me is the most stable protocol for both Web and Mobile apps
-            const whatsappURL = `https://wa.me/?text=${encodedMessage}`;
-            
-            const link = document.createElement('a');
-            link.href = whatsappURL;
-            link.target = '_blank';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
         }
 
-        function showToast(text, color) {
-            const toast = document.getElementById("toast");
-            const msg = document.getElementById("toast-msg");
-            
-            toast.style.borderColor = color;
-            toast.style.color = color;
-            toast.style.boxShadow = `0 10px 25px -5px ${color}33`;
-            
-            msg.innerText = text;
-            
-            toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 3000);
+        function clearSearch() {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderDashboard();
+            searchInput.focus();
         }
 
-        let calcExpression = '';
-
-        function openCalc() {
-            const modal = document.getElementById('calc-modal');
-            const container = document.getElementById('calc-container');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                modal.classList.add('opacity-100');
-                container.classList.remove('scale-95');
-                container.classList.add('scale-100');
-            }, 10);
-        }
-
-        function closeCalc() {
-            const modal = document.getElementById('calc-modal');
-            const container = document.getElementById('calc-container');
-            modal.classList.remove('opacity-100');
-            modal.classList.add('opacity-0');
-            container.classList.remove('scale-100');
-            container.classList.add('scale-95');
-            setTimeout(() => { modal.classList.add('hidden'); }, 300);
-        }
-
-        function calcAction(val) {
-            if(calcExpression === 'Error') calcExpression = '';
-
-            if (val === 'C') {
-                calcExpression = '';
-            } else if (val === 'del') {
-                calcExpression = calcExpression.slice(0, -1);
-            } else if (val === '=') {
-                try {
-                    let expr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/');
-                    let result = Function('"use strict";return (' + expr + ')')();
-                    if (result === Infinity || isNaN(result)) throw new Error('Invalid');
-                    calcExpression = (Math.round(result * 100) / 100).toString();
-                } catch(e) {
-                    calcExpression = 'Error';
-                }
+        function toggleModal(modalID) {
+            const modal = document.getElementById(modalID);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
             } else {
-                const lastChar = calcExpression.slice(-1);
-                const operators = ['+', '-', '×', '÷'];
-                if (operators.includes(val) && operators.includes(lastChar)) {
-                    calcExpression = calcExpression.slice(0, -1) + val;
-                } else {
-                    calcExpression += val;
-                }
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
             }
-
-            document.getElementById('calc-screen').innerText = calcExpression === '' ? '0' : calcExpression;
         }
 
-        function useCalcValue() {
-            if(calcExpression !== '' && calcExpression !== 'Error') {
-                calcAction('=');
-                let finalVal = parseFloat(calcExpression);
-                if(!isNaN(finalVal) && finalVal > 0) {
-                    const amtInput = document.getElementById('amt');
-                    amtInput.value = finalVal;
-                    amtInput.focus();
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('safetyModal');
+                if (!modal.classList.contains('hidden')) {
+                    toggleModal('safetyModal');
                 }
             }
-            closeCalc();
-        }
+        });
 
+        document.getElementById('safetyModal').addEventListener('click', (e) => {
+            if(e.target.id === 'safetyModal') {
+                toggleModal('safetyModal');
+            }
+        });
 
-        processData();
+        window.onload = initDashboard;
     </script>
 </body>
 </html>
