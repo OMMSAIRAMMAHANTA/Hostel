@@ -1,67 +1,85 @@
-AstraSplit - Premium Trip Manager
+# 🌐 All-in-One Website Collection
 
-AstraSplit is a fast, beautiful, and highly optimized single-file web application designed to track group trip expenses and automatically calculate the smartest way to settle debts.
+A collection of different websites and web projects organized in a single container.
 
-Built with a focus on premium UI/UX and seamless WhatsApp integration, it eliminates the headache of manual math after a trip.
+This project brings together multiple types of websites — including **movies, comics, anime, entertainment, tools, and other web projects** — all in one place.
 
-✨ Key Features
+## 📚 Categories
 
-🧠 Smart Settlement Engine: Uses a greedy algorithm to calculate "who owes whom". Instead of every person paying multiple small amounts, the engine optimizes debts to ensure the absolute minimum number of UPI transactions are needed.
+The collection may include websites for:
 
-📱 Direct WhatsApp Integration: One click generates a clean, professional, emoji-free text summary of all expenses and final settlements, then automatically opens WhatsApp ready to send to your group.
+* 🎬 Movies & TV Shows
+* 📖 Comics & Manga
+* 🍥 Anime
+* 🎮 Games
+* 🎵 Music
+* 📰 News & Entertainment
+* 🛠️ Tools & Utilities
+* 🌐 Other Web Projects
 
-🧮 Built-in Smart Calculator: A floating glassmorphism calculator allows you to tally up multiple small expenses (e.g., snacks + tea + tickets) and directly inject the final amount into the expense form.
+## 📁 Structure
 
-💎 Premium "Fintech" UI: Designed with a "Trusted Premium" color palette (Primary Blue, Soft Indigo) and modern glassmorphism (frosted glass) effects. Looks and feels like a funded SaaS startup app.
+```text
+websites/
+│
+├── movies/
+├── comics/
+├── anime/
+├── games/
+├── music/
+├── entertainment/
+├── tools/
+│
+└── README.md
+```
 
-⚡ Zero-Backend & Offline Ready: Everything runs entirely in the browser using Vanilla JavaScript. No database required, no server delays, and 100% privacy.
+## ✨ Features
 
-🛠️ Tech Stack
+* 📦 Multiple websites in one container
+* 🗂️ Organized by category
+* 🔗 Easy access to different projects
+* 🚀 Simple structure for adding new websites
+* 🧩 Each website can be maintained independently
 
-HTML5: Semantic structure.
+## 🎬 Movies
 
-Tailwind CSS (via CDN): Rapid, responsive, and modern styling.
+Websites related to movies, TV shows, and other film-related content.
 
-Vanilla JavaScript: DOM manipulation, transaction state management, and settlement algorithms.
+## 📖 Comics
 
-Google Fonts: Inter for clean data readability and Poppins for strong, trustworthy headings.
+Websites related to comics, manga, graphic novels, and related content.
 
-🚀 How to Use
+## 🍥 Anime
 
-Open the App: Simply double-click index.html to open it in any modern web browser. No installation or setup required.
+Websites related to anime and related entertainment projects.
 
-Add an Expense: * Enter what the expense was (e.g., "Auto to Khandagiri").
+## 🎮 Games
 
-Enter the amount (use the built-in Calc if needed).
+Websites and projects related to gaming.
 
-Select who paid from the dropdown.
+## 🛠️ Tools
 
-Click Add to Bill.
+Useful web-based tools and utilities.
 
-View Live Settlements: The app instantly updates the "Total Spent" and recalculates the most efficient settlement paths.
+## ➕ Adding a New Website
 
-Share Report: Click the Send Bill via WhatsApp button at the bottom. A clean summary will be generated and WhatsApp will open automatically.
+To add a new website:
 
-📐 The Settlement Algorithm
+1. Choose the appropriate category.
+2. Create a folder for the website.
+3. Add the website files.
+4. Update this README if necessary.
+5. Keep each website's files organized separately.
 
-AstraSplit uses a customized debt-simplification algorithm:
+## ⚠️ Note
 
-Calculates the Total Cost and the Per Head share.
+This repository is intended as a collection/container for multiple web projects.
+Each website may have its own technologies, dependencies, configuration, and usage instructions.
 
-Maps how much each person actually paid vs. how much they were supposed to pay.
+## ❤️ Credits
 
-Separates the group into two lists: Debtors (people who owe money) and Creditors (people who need to get paid).
+Created and maintained as a personal collection of web projects.
 
-Sorts both lists by amount and iteratively matches the largest debtor with the largest creditor until all balances reach ₹0.
+---
 
-🤝 Project Members (Hardcoded for convenience)
-
-Omm Sairam Mahanta
-
-Satyapragnya Samal
-
-Biswaranjan Sahoo
-
-Neeraj Behera
-
-Designed & Built for seamless trip management.
+**One container. Multiple websites. One place. 🌐**
