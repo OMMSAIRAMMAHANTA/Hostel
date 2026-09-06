@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-[#0f172a]">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Web Hub - Ultimate Dashboard</title>
+    <title>SYS.TERMINAL // WEB_HUB</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Share Tech Mono for Hacker Vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -18,18 +18,23 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['"Share Tech Mono"', 'monospace'],
                     },
                     colors: {
-                        dark: {
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155',
-                        },
-                        brand: {
-                            500: '#3b82f6',
-                            600: '#2563eb',
+                        hacker: {
+                            bg: '#030a05',
+                            panel: 'rgba(5, 20, 10, 0.7)',
+                            border: '#00ff41',
+                            text: '#00ff41',
+                            muted: '#008f11',
+                            alert: '#ff003c',
+                            card: 'rgba(0, 15, 5, 0.85)'
                         }
+                    },
+                    boxShadow: {
+                        'neon-green': '0 0 10px rgba(0, 255, 65, 0.3)',
+                        'neon-green-strong': '0 0 20px rgba(0, 255, 65, 0.6)',
+                        'neon-red': '0 0 15px rgba(255, 0, 60, 0.5)',
                     }
                 }
             }
@@ -37,138 +42,205 @@
     </script>
     
     <style>
+        /* Base Hacker Theme */
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
+            font-family: 'Share Tech Mono', monospace;
+            color: theme('colors.hacker.text');
+            /* Requested Background Image with Dark Web Overlay */
+            background-image: 
+                linear-gradient(rgba(3, 10, 5, 0.85), rgba(3, 10, 5, 0.95)), 
+                url('https://plain-apac-prod-public.komododecks.com/202609/06/LqLjtwYXbj4cZAupWvST/image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #000;
         }
         
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        /* Hacker Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.8); border-left: 1px solid theme('colors.hacker.muted'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.hacker.muted'); }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.hacker.border'); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        /* Glitch & Blink Effects */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
         }
-        
-        .glass-card {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .glass-card:hover {
-            background: rgba(51, 65, 85, 0.8);
-            border-color: rgba(59, 130, 246, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .fade-enter {
             opacity: 0;
-            transform: translateY(10px);
+            transform: translateY(15px);
             animation: fadeIn 0.4s ease-out forwards;
         }
-        
         @keyframes fadeIn {
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .sidebar-sticky {
-            position: sticky;
-            top: 24px;
-            height: calc(100vh - 48px);
+        /* Glass / Cyber Panels */
+        .cyber-panel {
+            background: theme('colors.hacker.panel');
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid theme('colors.hacker.muted');
+        }
+
+        .cyber-card {
+            background: theme('colors.hacker.card');
+            border: 1px solid theme('colors.hacker.muted');
+            transition: all 0.2s ease-out;
+            position: relative;
+        }
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: theme('colors.hacker.muted');
+            transition: all 0.2s ease;
+        }
+        
+        .cyber-card:hover {
+            border-color: theme('colors.hacker.border');
+            box-shadow: theme('boxShadow.neon-green');
+            transform: translateY(-3px);
+        }
+        .cyber-card:hover::before {
+            background: theme('colors.hacker.border');
+            box-shadow: 0 0 10px theme('colors.hacker.border');
+        }
+
+        .search-input::placeholder {
+            color: rgba(0, 143, 17, 0.6);
+        }
+        
+        /* Override generic colors to force green/hacker aesthetic */
+        .force-green i {
+            color: theme('colors.hacker.text') !important;
+        }
+        
+        /* Scanline Overlay Effect */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
         }
     </style>
 </head>
-<body class="antialiased overflow-hidden">
+<body class="antialiased overflow-hidden selection:bg-hacker-text selection:text-black">
+    <!-- Scanline effect for authentic retro terminal feel -->
+    <div class="scanlines"></div>
 
-    <div class="flex h-screen w-full relative">
+    <div class="flex h-screen w-full relative z-10">
         
-        <!-- Mobile Header -->
-        <div class="md:hidden absolute top-0 left-0 w-full z-40 glass-panel border-b border-white/10 px-4 py-3 flex justify-between items-center">
-            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-                <i class="fa-solid fa-cube mr-2 text-blue-500"></i>Web Hub
+        <div class="md:hidden absolute top-0 left-0 w-full z-40 cyber-panel border-b border-hacker-border px-4 py-3 flex justify-between items-center shadow-neon-green">
+            <h1 class="text-xl font-bold text-hacker-text">
+                <i class="fa-solid fa-terminal mr-2"></i>SYS.HUB
             </h1>
-            <button id="mobileMenuBtn" class="text-slate-300 hover:text-white p-2 rounded-lg bg-white/5 focus:outline-none">
+            <button id="mobileMenuBtn" class="text-hacker-muted hover:text-hacker-text focus:outline-none">
                 <i class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
 
-        <!-- Sidebar Navigation -->
-        <aside id="sidebar" class="w-64 flex-shrink-0 border-r border-white/5 bg-dark-900/95 flex flex-col hidden md:flex transition-transform duration-300 absolute md:relative z-50 h-full">
+        <aside id="sidebar" class="w-64 flex-shrink-0 border-r border-hacker-border/50 bg-black/80 flex flex-col hidden md:flex transition-transform duration-300 absolute md:relative z-50 h-full cyber-panel shadow-[5px_0_15px_rgba(0,0,0,0.8)]">
             
-            <div class="p-6 border-b border-white/5 hidden md:block">
-                <h1 class="text-2xl font-bold flex items-center gap-3 bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-purple-500">
-                    <i class="fa-solid fa-layer-group text-brand-500 text-xl"></i>
-                    Web Hub
+            <div class="p-6 border-b border-hacker-muted/50 hidden md:block text-center relative overflow-hidden">
+                <h1 class="text-2xl font-bold flex flex-col items-center gap-2 text-hacker-text drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">
+                    <i class="fa-solid fa-user-secret text-3xl"></i>
+                    <span>SYS.ADMIN</span>
                 </h1>
-                <p class="text-xs text-slate-500 mt-1">Your Personal Dashboard</p>
+                <p class="text-[10px] text-hacker-muted mt-2 tracking-widest uppercase">Encrypted Connection</p>
             </div>
             
-            <div class="md:hidden flex justify-end p-4 border-b border-white/5">
-                <button id="closeMobileBtn" class="text-slate-400 hover:text-white">
+            <div class="md:hidden flex justify-end p-4 border-b border-hacker-muted/50">
+                <button id="closeMobileBtn" class="text-hacker-muted hover:text-hacker-text">
                     <i class="fa-solid fa-xmark text-2xl"></i>
                 </button>
             </div>
 
-            <div class="p-4">
-                <div class="relative group">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fa-solid fa-search text-slate-500 group-focus-within:text-brand-500 transition-colors"></i>
-                    </div>
-                    <input type="text" id="searchInput" class="block w-full pl-10 pr-10 py-2.5 bg-dark-800 border border-white/10 rounded-xl text-sm placeholder-slate-500 text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all" placeholder="Search websites...">
-                    <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-red-400">
-                        <i class="fa-solid fa-times-circle"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="flex-1 overflow-y-auto p-4 space-y-1" id="categoryNav">
+            <!-- Categories Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar" id="categoryNav">
                 <!-- Categories injected here by JS -->
             </div>
 
-            <div class="p-4 border-t border-white/5">
-                <button onclick="toggleModal('safetyModal')" class="w-full flex items-center justify-center gap-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 py-2.5 rounded-xl transition-all text-sm font-semibold group">
-                    <i class="fa-solid fa-shield-halved group-hover:scale-110 transition-transform"></i>
-                    Safety Guide
+            <div class="p-4 border-t border-hacker-muted/50">
+                <button onclick="toggleModal('safetyModal')" class="w-full flex items-center justify-center gap-2 bg-black hover:bg-hacker-alert/10 text-hacker-alert border border-hacker-alert/50 hover:border-hacker-alert py-3 rounded-none transition-all text-sm font-bold group shadow-none hover:shadow-neon-red">
+                    <i class="fa-solid fa-skull group-hover:animate-pulse"></i>
+                    WARNING DOCS
                 </button>
             </div>
         </aside>
 
-        <!-- Main Content Area -->
         <main class="flex-1 h-full overflow-y-auto scroll-smooth pt-16 md:pt-0" id="mainScrollArea">
             
-            <div class="p-6 md:p-8 lg:p-10 max-w-7xl mx-auto w-full">
-                <div class="glass-panel rounded-2xl p-6 md:p-8 mb-8 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="p-4 md:p-8 lg:p-10 max-w-7xl mx-auto w-full">
+                
+                <!-- Hacker Header Panel -->
+                <div class="cyber-panel p-6 mb-8 border border-hacker-muted flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative shadow-lg">
                     
-                    <div class="relative z-10 text-center md:text-left">
-                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Welcome Back! <span class="wave">👋</span></h2>
-                        <p class="text-slate-400 max-w-xl">All your essential tools, entertainment, and resources organized in one secure place. Fast, clean, and distraction-free.</p>
+                    <div class="relative z-10 w-full md:w-2/3">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-server text-2xl text-hacker-text animate-pulse"></i>
+                            <h2 class="text-2xl md:text-3xl font-bold text-hacker-text">ROOT@WEB_HUB:~# <span class="cursor-blink">_</span></h2>
+                        </div>
+                        <p class="text-sm text-hacker-muted mb-6">> Accessing central database... Directory loaded.</p>
+                        
+                        <!-- Terminal Search Bar -->
+                        <div class="relative w-full max-w-lg group">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-hacker-text">
+                                >_
+                            </div>
+                            <input type="text" id="searchInput" class="search-input block w-full pl-10 pr-10 py-3 bg-black border border-hacker-muted text-hacker-text focus:outline-none focus:border-hacker-text focus:shadow-neon-green transition-all uppercase tracking-wider text-sm font-bold" placeholder="EXECUTE SEARCH QUERY...">
+                            <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-hacker-muted hover:text-hacker-alert">
+                                <i class="fa-solid fa-times-circle"></i>
+                            </button>
+                        </div>
                     </div>
                     
-                    <div class="relative z-10 flex gap-4">
-                         <div class="text-center px-4 py-2 glass-panel rounded-xl">
-                             <div class="text-2xl font-bold text-brand-400" id="totalSitesCount">0</div>
-                             <div class="text-xs text-slate-500 uppercase tracking-wider">Websites</div>
-                         </div>
+                    <!-- Avatar & Stats (Top Right) -->
+                    <div class="flex flex-col items-end gap-4 z-10 w-full md:w-auto">
+                        <div class="flex items-center gap-4 bg-black border border-hacker-muted p-2 shadow-lg">
+                            <div class="text-right">
+                                <div class="text-xs text-hacker-muted uppercase">Status</div>
+                                <div class="text-sm text-hacker-text font-bold">ONLINE</div>
+                            </div>
+                            <!-- User Avatar (iron.jpg) as requested -->
+                            <div class="w-12 h-12 border border-hacker-text p-1 shadow-neon-green">
+                                <img src="iron.jpg" alt="User" class="w-full h-full object-cover grayscale brightness-125 contrast-125 sepia-[.8] hue-rotate-[70deg] saturate-[3]" onerror="this.src='https://placehold.co/100x100/000/00ff41?text=SYS'">
+                            </div>
+                        </div>
+                        
+                        <div class="text-center px-4 py-2 bg-black border border-hacker-muted shadow-lg min-w-[120px]">
+                             <div class="text-xl font-bold text-hacker-text" id="totalSitesCount">0</div>
+                             <div class="text-[10px] text-hacker-muted uppercase tracking-wider">Nodes Active</div>
+                        </div>
                     </div>
                 </div>
 
                 <div id="noResults" class="hidden flex flex-col items-center justify-center py-20 text-center fade-enter">
-                    <div class="w-20 h-20 bg-dark-800 rounded-full flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-ghost text-4xl text-slate-600"></i>
+                    <div class="w-20 h-20 bg-black border-2 border-hacker-alert flex items-center justify-center mb-4 shadow-neon-red">
+                        <i class="fa-solid fa-triangle-exclamation text-4xl text-hacker-alert"></i>
                     </div>
-                    <h3 class="text-xl font-semibold text-slate-300">No websites found</h3>
-                    <p class="text-slate-500 mt-2">Try searching for something else like "YouTube" or "Social".</p>
-                    <button onclick="clearSearch()" class="mt-4 px-6 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg transition-colors">Clear Search</button>
+                    <h3 class="text-xl font-bold text-hacker-alert tracking-widest">QUERY_NOT_FOUND</h3>
+                    <p class="text-hacker-muted mt-2 text-sm uppercase">The requested database entry does not exist.</p>
+                    <button onclick="clearSearch()" class="mt-6 px-6 py-2 bg-black border border-hacker-text text-hacker-text hover:bg-hacker-text hover:text-black transition-colors uppercase font-bold tracking-widest">Reset Terminal</button>
                 </div>
 
+                <!-- Main Content Container -->
                 <div id="dashboardContainer" class="space-y-12 pb-20">
                     <!-- Sections injected here by JS -->
                 </div>
@@ -176,57 +248,61 @@
         </main>
     </div>
 
-    <!-- Safety Warning Modal -->
-    <div id="safetyModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-dark-800 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div class="sticky top-0 bg-dark-800 border-b border-slate-700 p-4 flex justify-between items-center z-10">
-                <h2 class="text-xl font-bold text-red-500 flex items-center gap-2">
-                    <i class="fa-solid fa-triangle-exclamation"></i> Security & Scam Guide
+    <div id="safetyModal" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-black border-2 border-hacker-alert max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-neon-red relative">
+            
+            <div class="sticky top-0 bg-black border-b-2 border-hacker-alert p-4 flex justify-between items-center z-10">
+                <h2 class="text-xl font-bold text-hacker-alert flex items-center gap-3 tracking-widest uppercase">
+                    <i class="fa-solid fa-biohazard animate-pulse text-2xl"></i> SECURITY PROTOCOL
                 </h2>
-                <button onclick="toggleModal('safetyModal')" class="text-slate-400 hover:text-white bg-dark-700 hover:bg-dark-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                <button onclick="toggleModal('safetyModal')" class="text-hacker-alert hover:text-white bg-black border border-hacker-alert hover:bg-hacker-alert w-8 h-8 flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             
-            <div class="p-6 space-y-6 text-slate-300">
-                <div class="bg-red-500/10 border-l-4 border-red-500 p-4 rounded-r-lg">
-                    <p class="font-semibold text-white">Important Warning for Movie Sites:</p>
-                    <p class="text-sm mt-1">Free movie websites are often illegal and filled with deceptive advertisements. Please read these instructions carefully before using them.</p>
+            <div class="p-6 space-y-6 text-hacker-muted text-sm uppercase tracking-wide leading-relaxed">
+                <div class="bg-hacker-alert/10 border-l-4 border-hacker-alert p-4">
+                    <p class="font-bold text-hacker-alert text-base">> CRITICAL ALERT REGARDING MEDIA SERVERS:</p>
+                    <p class="mt-2 text-xs">Unregistered streaming nodes contain hostile adware payloads. Read instructions to avoid system compromise.</p>
                 </div>
-                <div class="space-y-4">
-                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">1. How to avoid Fake Download Buttons</h3>
-                    <p class="text-sm leading-relaxed">
-                        When you visit movie websites, you will see many big, green or flashy "Download Now" or "Play" buttons. <strong>90% of these are fake ads.</strong>
-                        <br><br>
-                        <strong>Rule:</strong> Never click on the biggest, flashiest buttons. The real download link is usually small text hidden further down the page. If a new tab opens randomly when you click anywhere, close it immediately.
-                    </p>
-                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">2. The "Update Your Device" Scam</h3>
-                    <p class="text-sm leading-relaxed">
-                        If a website suddenly shows a red screen saying <em>"Your phone/PC has a virus!"</em> or <em>"Your Flash Player is out of date"</em> — <strong>THIS IS A SCAM.</strong>
-                        <br><br>
-                        <strong>Action:</strong> Your device is fine. Do not download the "Antivirus" or "Update" they offer. It is a virus. Just close the tab.
-                    </p>
-                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">3. Never Share Personal Info</h3>
-                    <p class="text-sm leading-relaxed">
-                        No free movie site requires your Bank Details, Credit Card, or OTP (One Time Password).
-                        If a site asks you to "Register with credit card to verify your age", leave the site immediately. It is trying to steal your money.
-                    </p>
+                
+                <div class="space-y-6 border border-hacker-muted/30 p-4 bg-hacker-bg/50">
+                    <div class="border-b border-hacker-muted/30 pb-4">
+                        <h3 class="text-base font-bold text-hacker-text mb-2">>> [1] FALSE INJECTION BUTTONS</h3>
+                        <p class="text-xs">
+                            Flashy "Download" or "Play" buttons are 90% malicious redirects. <br>
+                            <span class="text-white bg-black px-1 mt-1 inline-block border border-hacker-muted">ACTION:</span> Ignore large buttons. Real paths are obfuscated in small text. Close unauthorized tabs instantly.
+                        </p>
+                    </div>
+                    
+                    <div class="border-b border-hacker-muted/30 pb-4">
+                        <h3 class="text-base font-bold text-hacker-alert mb-2">>> [2] PHANTOM VIRUS WARNINGS</h3>
+                        <p class="text-xs">
+                            Red screens declaring <em>"SYSTEM INFECTED"</em> or <em>"PLUGIN OUTDATED"</em> are social engineering traps.<br>
+                            <span class="text-white bg-black px-1 mt-1 inline-block border border-hacker-muted">ACTION:</span> Your local system is secure. Do not download their payloads. Terminate the process (close tab).
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-base font-bold text-hacker-text mb-2">>> [3] DATA EXTRACTION PROTOCOLS</h3>
+                        <p class="text-xs">
+                            Media nodes NEVER require financial data, credit cards, or OTPs. Age verification via card is a known theft vector. Terminate connection immediately if requested.
+                        </p>
+                    </div>
                 </div>
             </div>
             
-            <div class="p-4 border-t border-slate-700 flex justify-end bg-dark-900/50 rounded-b-2xl">
-                <button onclick="toggleModal('safetyModal')" class="px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors font-medium">I Understand, Close</button>
+            <div class="p-4 border-t-2 border-hacker-alert flex justify-end bg-black">
+                <button onclick="toggleModal('safetyModal')" class="px-6 py-2 bg-black border border-hacker-alert text-hacker-alert hover:bg-hacker-alert hover:text-black transition-colors font-bold uppercase tracking-widest">Acknowledge</button>
             </div>
         </div>
     </div>
 
     <script>
+        // Exact same original data array
         const websiteData = [
             {
-                id: "social",
-                category: "Social & Chat",
-                icon: "fa-users",
-                color: "text-blue-400",
+                id: "social", category: "Social & Chat", icon: "fa-users", color: "text-blue-400",
                 links: [
                     { name: "Facebook", url: "https://www.facebook.com", icon: "fa-brands fa-facebook", color: "text-blue-600", desc: "Connect with friends" },
                     { name: "Instagram", url: "https://www.instagram.com", icon: "fa-brands fa-instagram", color: "text-pink-500", desc: "Photo sharing" },
@@ -236,10 +312,7 @@
                 ]
             },
             {
-                id: "work",
-                category: "Work & Tools",
-                icon: "fa-briefcase",
-                color: "text-purple-400",
+                id: "work", category: "Work & Tools", icon: "fa-briefcase", color: "text-purple-400",
                 links: [
                     { name: "Gmail", url: "https://mail.google.com", icon: "fa-solid fa-envelope", color: "text-red-500", desc: "Email service" },
                     { name: "Google Drive", url: "https://drive.google.com", icon: "fa-brands fa-google-drive", color: "text-yellow-500", desc: "Cloud storage" },
@@ -249,10 +322,7 @@
                 ]
             },
             {
-                id: "free-entertainment",
-                category: "Free Entertainment",
-                icon: "fa-gift",
-                color: "text-green-400",
+                id: "free-entertainment", category: "Free Entertainment", icon: "fa-gift", color: "text-green-400",
                 links: [
                     { name: "JioCinema", url: "https://www.jiocinema.com", icon: "fa-solid fa-video", color: "text-pink-500", desc: "Free sports & shows" },
                     { name: "Poki Games", url: "https://poki.com", icon: "fa-solid fa-gamepad", color: "text-blue-400", desc: "Free online games" },
@@ -265,10 +335,7 @@
                 ]
             },
             {
-                id: "asian-anime",
-                category: "Anime & Asian Drama",
-                icon: "fa-dragon",
-                color: "text-red-400",
+                id: "asian-anime", category: "Anime & Asian Drama", icon: "fa-dragon", color: "text-red-400",
                 links: [
                     { name: "RetroCrush", url: "https://www.retrocrush.tv", icon: "fa-solid fa-user-ninja", color: "text-red-500", desc: "Classic anime" },
                     { name: "AsianCrush", url: "https://www.asiancrush.com", icon: "fa-solid fa-film", color: "text-pink-500", desc: "Asian movies & dramas" },
@@ -279,10 +346,7 @@
                 ]
             },
             {
-                id: "comics-novels",
-                category: "Comics, Manga & Novels",
-                icon: "fa-book-open",
-                color: "text-purple-400",
+                id: "comics-novels", category: "Comics, Manga & Novels", icon: "fa-book-open", color: "text-purple-400",
                 links: [
                     { name: "ToonGod", url: "https://toongod.org", icon: "fa-solid fa-masks-theater", color: "text-purple-500", desc: "Manga & Manhwa Reader" },
                     { name: "MANGA Plus", url: "https://mangaplus.shueisha.co.jp", icon: "fa-solid fa-book", color: "text-red-500", desc: "Official manga" },
@@ -297,10 +361,7 @@
                 ]
             },
             {
-                id: "databases",
-                category: "Databases & Tracking",
-                icon: "fa-database",
-                color: "text-blue-400",
+                id: "databases", category: "Databases & Tracking", icon: "fa-database", color: "text-blue-400",
                 links: [
                     { name: "Anime-Planet", url: "https://www.anime-planet.com", icon: "fa-solid fa-planet-moon", color: "text-blue-300", desc: "Database & streaming" },
                     { name: "AniList", url: "https://anilist.co", icon: "fa-solid fa-list", color: "text-blue-400", desc: "Anime & manga database" },
@@ -311,10 +372,7 @@
                 ]
             },
             {
-                id: "books-audio",
-                category: "E-Books & Audiobooks",
-                icon: "fa-headphones",
-                color: "text-green-400",
+                id: "books-audio", category: "E-Books & Audiobooks", icon: "fa-headphones", color: "text-green-400",
                 links: [
                     { name: "Project Gutenberg", url: "https://www.gutenberg.org", icon: "fa-solid fa-book-open-reader", color: "text-green-600", desc: "Free ebooks" },
                     { name: "Standard Ebooks", url: "https://standardebooks.org", icon: "fa-solid fa-book", color: "text-blue-300", desc: "Public-domain ebooks" },
@@ -329,10 +387,7 @@
                 ]
             },
             {
-                id: "education",
-                category: "Education & Courses",
-                icon: "fa-graduation-cap",
-                color: "text-yellow-400",
+                id: "education", category: "Education & Courses", icon: "fa-graduation-cap", color: "text-yellow-400",
                 links: [
                     { name: "NPTEL", url: "https://nptel.ac.in", icon: "fa-solid fa-graduation-cap", color: "text-blue-400", desc: "Indian online courses" },
                     { name: "SWAYAM", url: "https://swayam.gov.in", icon: "fa-solid fa-chalkboard-user", color: "text-orange-500", desc: "Indian online courses" },
@@ -350,10 +405,7 @@
                 ]
             },
             {
-                id: "coding",
-                category: "Coding & Development",
-                icon: "fa-code",
-                color: "text-cyan-400",
+                id: "coding", category: "Coding & Development", icon: "fa-code", color: "text-cyan-400",
                 links: [
                     { name: "Exercism", url: "https://exercism.org", icon: "fa-solid fa-code", color: "text-purple-500", desc: "Coding practice" },
                     { name: "Codewars", url: "https://www.codewars.com", icon: "fa-solid fa-code-compare", color: "text-red-500", desc: "Coding challenges" },
@@ -368,10 +420,7 @@
                 ]
             },
             {
-                id: "data-ai",
-                category: "Data Science & AI",
-                icon: "fa-robot",
-                color: "text-pink-400",
+                id: "data-ai", category: "Data Science & AI", icon: "fa-robot", color: "text-pink-400",
                 links: [
                     { name: "Observable", url: "https://observablehq.com", icon: "fa-solid fa-chart-line", color: "text-purple-400", desc: "Data notebooks" },
                     { name: "Kaggle", url: "https://www.kaggle.com", icon: "fa-brands fa-kaggle", color: "text-blue-400", desc: "Data science" },
@@ -380,10 +429,7 @@
                 ]
             },
             {
-                id: "shopping",
-                category: "Shopping & Utility",
-                icon: "fa-cart-shopping",
-                color: "text-orange-400",
+                id: "shopping", category: "Shopping & Utility", icon: "fa-cart-shopping", color: "text-orange-400",
                 links: [
                     { name: "Amazon IN", url: "https://www.amazon.in", icon: "fa-brands fa-amazon", color: "text-orange-500", desc: "Online store" },
                     { name: "Flipkart", url: "https://www.flipkart.com", icon: "fa-solid fa-bag-shopping", color: "text-yellow-400", desc: "E-commerce" },
@@ -392,10 +438,7 @@
                 ]
             },
             {
-                id: "movies",
-                category: "Movies (Use Caution)",
-                icon: "fa-film",
-                color: "text-yellow-500",
+                id: "movies", category: "Movies (Use Caution)", icon: "fa-film", color: "text-yellow-500",
                 // Yahan par humne notice/instruction add kiya hai
                 notice: "⚠️ <b>Dhyan Dein:</b> Yeh websites pirated/unofficial content host karti hain. Nakli 'Play' ya 'Download' buttons aur Pop-up ads se bachein. Safe browsing ke liye hamesha Ad-Blocker (jaise uBlock Origin) ka istemal karein.",
                 links: [
@@ -414,10 +457,7 @@
                 ]
             },
             {
-                id: "movie-archive",
-                category: "Extended Movie Sites",
-                icon: "fa-video",
-                color: "text-rose-500",
+                id: "movie-archive", category: "Extended Movie Sites", icon: "fa-video", color: "text-rose-500",
                 notice: "🛡️ <b>Security Alert:</b> Yeh unofficial streaming sites hain. Inke domains (links) ban hone ki wajah se badalte rehte hain. Agar koi site aapse bank details mange ya 'Virus Detected' ka nakli pop-up dikhaye, toh use turant close kar dein.",
                 links: [
                     { name: "Cineby", url: "https://search.brave.com/search?q=Cineby", icon: "fa-solid fa-play", color: "text-blue-400", desc: "Streaming site" },
@@ -576,6 +616,7 @@
             }
         ];
 
+        // Core DOM Elements
         const dashboardContainer = document.getElementById('dashboardContainer');
         const categoryNav = document.getElementById('categoryNav');
         const noResultsMessage = document.getElementById('noResults');
@@ -613,21 +654,15 @@
             categoryNav.innerHTML = '';
             
             categoryNav.innerHTML += `
-                <a href="#" onclick="scrollToSection('top', event)" class="category-link active flex items-center gap-3 px-4 py-3 rounded-xl text-white bg-brand-500/10 border border-brand-500/20 transition-all mb-2 group">
-                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-border-all text-sm"></i>
-                    </div>
-                    <span class="font-medium text-sm">All Categories</span>
+                <a href="#" onclick="scrollToSection('top', event)" class="category-link active flex items-center gap-3 px-4 py-2 border-l-4 border-hacker-border bg-hacker-border/10 text-hacker-text transition-all mb-4">
+                    <span class="font-bold text-sm tracking-widest uppercase">> Root_Dir</span>
                 </a>
             `;
 
             websiteData.forEach(section => {
                 categoryNav.innerHTML += `
-                    <a href="#section-${section.id}" onclick="scrollToSection('section-${section.id}', event)" class="category-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/5 transition-all group">
-                        <div class="w-8 h-8 rounded-lg bg-dark-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <i class="fa-solid ${section.icon} ${section.color} text-sm"></i>
-                        </div>
-                        <span class="font-medium text-sm">${section.category}</span>
+                    <a href="#section-${section.id}" onclick="scrollToSection('section-${section.id}', event)" class="category-link flex items-center gap-3 px-4 py-2 border-l-4 border-transparent text-hacker-muted hover:text-hacker-text hover:bg-hacker-border/5 hover:border-hacker-muted transition-all">
+                        <span class="font-bold text-xs tracking-widest uppercase truncate">> ${section.category.split(' ')[0]}</span>
                     </a>
                 `;
             });
@@ -654,47 +689,51 @@
                     sectionDiv.style.animationDelay = `${index * 0.1}s`;
                     
                     let sectionTitle = `
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-dark-800 border border-white/5 flex items-center justify-center shadow-lg relative overflow-hidden">
-                                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
-                                <i class="fa-solid ${section.icon} ${section.color} text-xl relative z-10"></i>
+                        <div class="flex items-center gap-4 mb-4 pb-2 border-b border-hacker-muted/50">
+                            <h3 class="text-xl font-bold text-hacker-text tracking-widest uppercase">
+                                [ <span class="text-white">${section.category}</span> ]
+                            </h3>
+                            <div class="px-2 py-1 bg-black border border-hacker-muted text-xs text-hacker-muted font-bold">
+                                COUNT: ${filteredLinks.length}
                             </div>
-                            <div>
-                                <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">${section.category}</h3>
-                                <p class="text-xs text-slate-500">${filteredLinks.length} items</p>
-                            </div>
-                            <div class="h-px bg-gradient-to-r from-slate-700 to-transparent flex-grow ml-4"></div>
                         </div>
                     `;
 
-                    // Injection of custom warning notice
                     if (section.notice) {
                         sectionTitle += `
-                        <div class="mb-6 bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
-                            <i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i>
-                            <p class="text-sm text-slate-300 leading-relaxed">${section.notice}</p>
+                        <div class="mb-6 bg-black border border-hacker-alert p-3 flex items-start gap-3 shadow-neon-red">
+                            <i class="fa-solid fa-skull text-hacker-alert mt-1 animate-pulse"></i>
+                            <p class="text-xs text-hacker-alert uppercase tracking-wide leading-relaxed">${section.notice}</p>
                         </div>
                         `;
                     }
                     
                     const gridDiv = document.createElement('div');
-                    gridDiv.className = 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5';
+                    gridDiv.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
                     
                     filteredLinks.forEach(link => {
+                        let tagLabel = section.category.split(' ')[0].replace(/[^a-zA-Z]/g, '').toUpperCase();
+                        
                         const card = `
-                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 md:p-5 flex flex-col group h-full relative overflow-hidden outline-none focus:ring-2 focus:ring-brand-500">
-                                <div class="flex items-start justify-between mb-3 z-10">
-                                    <div class="w-12 h-12 rounded-xl bg-dark-800/80 border border-white/5 flex items-center justify-center flex-shrink-0 group-hover:-translate-y-1 group-hover:scale-110 transition-all duration-300 shadow-inner">
-                                        <i class="${link.icon} text-xl ${link.color}"></i>
+                            <div class="cyber-card p-4 flex flex-col group h-full group">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="text-[10px] text-hacker-muted bg-black border border-hacker-muted px-2 py-1 uppercase font-bold group-hover:border-hacker-border group-hover:text-hacker-border transition-colors">
+                                        SYS.${tagLabel}
                                     </div>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-hacker-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
                                 </div>
-                                <div class="mt-auto z-10">
-                                    <h4 class="text-base font-bold text-slate-100 truncate group-hover:text-white transition-colors mb-1">${link.name}</h4>
-                                    <p class="text-xs text-slate-500 line-clamp-2">${link.desc}</p>
+                                
+                                <div class="flex items-center gap-3 mb-3 force-green">
+                                    <i class="${link.icon} text-2xl text-hacker-muted group-hover:text-hacker-border group-hover:animate-pulse"></i>
+                                    <h4 class="text-base font-bold text-white truncate">${link.name}</h4>
                                 </div>
-                                <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-white/5 rounded-full blur-xl group-hover:bg-brand-500/10 transition-colors z-0"></div>
-                            </a>
+                                
+                                <p class="text-xs text-hacker-muted mb-4 flex-grow line-clamp-2">> ${link.desc}</p>
+                                
+                                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 bg-black border border-hacker-muted text-hacker-muted text-xs font-bold uppercase tracking-widest hover:border-hacker-border hover:text-black hover:bg-hacker-border transition-colors group-hover:shadow-neon-green">
+                                    EXECUTE_LINK
+                                </a>
+                            </div>
                         `;
                         gridDiv.innerHTML += card;
                     });
@@ -779,25 +818,14 @@
             const links = document.querySelectorAll('.category-link');
 
             links.forEach(link => {
-                link.classList.remove('active', 'bg-brand-500/10', 'text-white', 'border-brand-500/20');
-                link.classList.add('text-slate-400', 'border-transparent');
-                
-                const iconDiv = link.querySelector('div');
-                if(iconDiv) {
-                    iconDiv.classList.remove('bg-brand-500/20', 'text-brand-400');
-                    iconDiv.classList.add('bg-dark-800');
-                }
+                link.classList.remove('active', 'border-hacker-border', 'bg-hacker-border/10', 'text-hacker-text');
+                link.classList.add('border-transparent', 'text-hacker-muted');
             });
 
             if (scrollPosition < 50) {
                 if(links[0]) {
-                    links[0].classList.add('active', 'bg-brand-500/10', 'text-white', 'border-brand-500/20');
-                    links[0].classList.remove('text-slate-400', 'border-transparent');
-                    const iconDiv = links[0].querySelector('div');
-                    if(iconDiv) {
-                        iconDiv.classList.remove('bg-dark-800');
-                        iconDiv.classList.add('bg-brand-500/20', 'text-brand-400');
-                    }
+                    links[0].classList.add('active', 'border-hacker-border', 'bg-hacker-border/10', 'text-hacker-text');
+                    links[0].classList.remove('border-transparent', 'text-hacker-muted');
                 }
                 return;
             }
@@ -814,14 +842,8 @@
             if (currentSectionId) {
                 const activeLink = document.querySelector(`.category-link[href="#${currentSectionId}"]`);
                 if (activeLink) {
-                    activeLink.classList.add('active', 'bg-brand-500/10', 'text-white', 'border-brand-500/20');
-                    activeLink.classList.remove('text-slate-400', 'border-transparent');
-                    
-                    const iconDiv = activeLink.querySelector('div');
-                    if(iconDiv) {
-                        iconDiv.classList.remove('bg-dark-800');
-                        iconDiv.classList.add('bg-brand-500/20', 'text-brand-400');
-                    }
+                    activeLink.classList.add('active', 'border-hacker-border', 'bg-hacker-border/10', 'text-hacker-text');
+                    activeLink.classList.remove('border-transparent', 'text-hacker-muted');
                 }
             }
         }
