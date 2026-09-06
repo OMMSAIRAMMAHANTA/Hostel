@@ -709,29 +709,29 @@
                     }
                     
                     const gridDiv = document.createElement('div');
-                    gridDiv.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+                    gridDiv.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4';
                     
                     filteredLinks.forEach(link => {
                         let tagLabel = section.category.split(' ')[0].replace(/[^a-zA-Z]/g, '').toUpperCase();
                         
                         const card = `
-                            <div class="cyber-card p-4 flex flex-col group h-full group">
-                                <div class="flex justify-between items-start mb-3">
-                                    <div class="text-[10px] text-hacker-muted bg-black border border-hacker-muted px-2 py-1 uppercase font-bold group-hover:border-hacker-border group-hover:text-hacker-border transition-colors">
+                            <div class="cyber-card p-3 md:p-4 flex flex-col group h-full">
+                                <div class="flex justify-between items-start mb-2 md:mb-3">
+                                    <div class="text-[8px] md:text-[10px] text-hacker-muted bg-black border border-hacker-muted px-1.5 py-0.5 uppercase font-bold group-hover:border-hacker-border group-hover:text-hacker-border transition-colors truncate max-w-[80%]">
                                         SYS.${tagLabel}
                                     </div>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-hacker-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] md:text-xs text-hacker-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
                                 </div>
                                 
-                                <div class="flex items-center gap-3 mb-3 force-green">
-                                    <i class="${link.icon} text-2xl text-hacker-muted group-hover:text-hacker-border group-hover:animate-pulse"></i>
-                                    <h4 class="text-base font-bold text-white truncate">${link.name}</h4>
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2 md:mb-3 force-green overflow-hidden w-full">
+                                    <i class="${link.icon} text-xl md:text-2xl text-hacker-muted group-hover:text-hacker-border group-hover:animate-pulse"></i>
+                                    <h4 class="text-sm md:text-base font-bold text-white truncate w-full">${link.name}</h4>
                                 </div>
                                 
-                                <p class="text-xs text-hacker-muted mb-4 flex-grow line-clamp-2">> ${link.desc}</p>
+                                <p class="text-[10px] md:text-xs text-hacker-muted mb-3 md:mb-4 flex-grow line-clamp-2">> ${link.desc}</p>
                                 
-                                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 bg-black border border-hacker-muted text-hacker-muted text-xs font-bold uppercase tracking-widest hover:border-hacker-border hover:text-black hover:bg-hacker-border transition-colors group-hover:shadow-neon-green">
-                                    EXECUTE_LINK
+                                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-1.5 md:py-2 bg-black border border-hacker-muted text-hacker-muted text-[10px] md:text-xs font-bold uppercase tracking-widest hover:border-hacker-border hover:text-black hover:bg-hacker-border transition-colors group-hover:shadow-neon-green">
+                                    EXECUTE
                                 </a>
                             </div>
                         `;
